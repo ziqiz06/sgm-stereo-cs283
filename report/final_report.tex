@@ -33,19 +33,26 @@ Harvard University, CS283 Final Project\\
 
 %%%%%%%%% ABSTRACT
 \begin{abstract}
-Semi-Global Matching (SGM)~\cite{hirschmuller2008stereo} estimates dense disparity by summing
-one-dimensional dynamic programs along several image directions. We re-implement its core,
-tune it on eight MiddEval3 pairs and evaluate it on seven others. With a SAD cost, using
-multiple paths reduces scanline streaking and lowers mean bad-1 from 32.9\% with one path to
-24.1\% with eight. Within the same SGM, census gives the lowest error (17.3\%), followed by
-MC-CNN (19.9\%), SAD (24.1\%) and our hierarchical mutual information (30.0\%); on the pixels
-that OpenCV's tuned \texttt{StereoSGBM} answers, SGM with census scores 15.0\% against
-OpenCV's 19.0\%. We then ask whether the costs' different error patterns can repair census
-disparities that fail the left--right consistency check. A rule that lets a
-pretrained MC-CNN rank the other costs' consistent estimates at those pixels lowers bad-1 from
-17.3\% to 16.5\% and improves six of the seven pairs; it requires no additional training, and
-other costs perform similarly as judges.
-An oracle that freely chooses among the four estimates reaches 10.3\%.
+Semi-Global Matching (SGM)~\cite{hirschmuller2008stereo} estimates
+how far each pixel shifts between two stereo images. It uses dynamic
+programming to gather matching evidence along paths in several
+directions, then combines that evidence to choose a disparity for each
+pixel. This paper reimplements the core SGM algorithm to compare four
+matching costs and test a repair step for census disparities that fail
+the left--right consistency check. We tune the method on eight MiddEval3
+pairs and evaluate it on seven held-out pairs.
+With SAD, using eight paths instead of one reduced streaking on Teddy
+and lowered mean bad-1 from 32.9\% to 24.1\% across the held-out pairs.
+Bad-1 measures the percentage of visible pixels with more than one
+pixel of disparity error. Census gave the lowest error among the four
+matching costs, at 17.3\% (15.0\% on the pixels OpenCV's tuned
+\texttt{StereoSGBM} answers, against OpenCV's 19.0\%). For pixels where
+census failed the consistency check, we used a pretrained MC-CNN to
+choose among alternative estimates that passed their own checks. This
+repair step lowered mean bad-1 to 16.5\% and improved six of the seven
+held-out pairs. Other matching costs gave similar results when used to
+choose the replacement. An oracle that used ground truth to choose the
+best of the four estimates at each pixel achieved 10.3\% bad-1.
 \end{abstract}
 
 %%%%%%%%% BODY TEXT
