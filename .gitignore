@@ -30,4 +30,4 @@ brief/
 *.out
 *.synctex.gz
 report_overleaf.zip
-report_overleaf/
+report_overleaf*/
