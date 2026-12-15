@@ -1,0 +1,9 @@
+{
+  "window": 5,
+  "mean_window": 9,
+  "P1": 2.0,
+  "P2": 16.0,
+  "adaptive_p2": false,
+  "paths": 8,
+  "subpixel": true
+}

@@ -1,0 +1,7 @@
+numpy
+scipy
+opencv-python
+matplotlib
+numba
+torch
+MCCNN

@@ -1,0 +1,33 @@
+# environment / caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# data (download with ./get_data.sh)
+data/
+
+# large generated outputs (regenerate with the scripts in README)
+results/*/
+results/*.log
+
+# course materials and personal notes (not part of the code)
+*Rubric*.pdf
+*Proposal*.pdf
+Stereo_Processing_by_Semiglobal_Matching_and_Mutual_Information.pdf
+feedback.txt
+explainer/
+brief/
+
+# LaTeX build files and upload bundle
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+report_overleaf.zip
+report_overleaf/

@@ -1,0 +1,23 @@
+Held-out Middlebury 2014 pairs (7), bad-1 %, visible pixels
+method                         blank=wrong  shared px  density
+OpenCV SGBM (tuned)                  29.75      18.99    86.3%
+my SGM, block matching               24.10      21.53   100.0%
+my SGM, census                       17.26      15.00   100.0%
+census + repair (extension)          16.51      14.51   100.0%
+
+Teddy / Cones 2003, bad-1 % (blank=wrong | shared pixels)
+OpenCV SGBM (tuned)            Teddy 17.23 |  8.84   Cones 13.21 |  4.82
+my SGM, block matching         Teddy 11.78 | 11.47   Cones  8.69 |  8.01
+my SGM, census                 Teddy  8.00 |  7.89   Cones  4.23 |  4.11
+census + repair (extension)    Teddy  7.54 |  7.53   Cones  4.33 |  4.11
+
+Per pair, shared pixels: OpenCV vs census+repair
+  ArtL        OpenCV  20.91   census+repair  12.89
+  Piano       OpenCV  19.29   census+repair  14.81
+  PianoL      OpenCV  36.71   census+repair  22.11
+  Playroom    OpenCV  16.51   census+repair  15.05
+  Recycle     OpenCV   9.08   census+repair   9.40
+  Teddy       OpenCV   8.75   census+repair   7.02
+  Vintage     OpenCV  21.66   census+repair  20.32
+  teddy2003   OpenCV   8.84   census+repair   7.53
+  cones2003   OpenCV   4.82   census+repair   4.11

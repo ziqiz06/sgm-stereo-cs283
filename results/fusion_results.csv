@@ -1,0 +1,664 @@
+split,scene,rule,agree_pct,nonocc_bad1,occ_bad1,boundary_bad1,lowtexture_bad1,nonocc_bad0_5,nonocc_avgerr
+tune,Adirondack,single block matching,80.82,12.171,79.298,37.194,11.023,22.527,1.4023
+tune,Adirondack,single census,80.82,6.257,74.587,21.273,4.769,14.998,0.6408
+tune,Adirondack,single mutual information,80.82,12.455,80.281,24.917,15.799,27.682,0.8063
+tune,Adirondack,single MC-CNN,80.82,9.788,82.267,31.778,8.754,20.735,1.0968
+tune,Adirondack,vote (median),80.82,8.393,79.969,28.87,7.148,17.482,0.8085
+tune,Adirondack,vote (median) + LR filter,80.82,7.727,79.778,27.774,6.217,16.722,0.7959
+tune,Adirondack,checker block matching,80.82,11.739,81.536,36.579,10.145,22.32,1.2754
+tune,Adirondack,checker block matching + LR filter,80.82,9.694,81.241,31.656,8.03,20.64,0.9971
+tune,Adirondack,checker block matching excl. self,80.82,9.488,79.426,29.345,8.849,19.227,1.0056
+tune,Adirondack,checker block matching excl. self + LR filter,80.82,8.248,79.281,27.701,7.021,18.162,0.8634
+tune,Adirondack,checker census,80.82,7.735,80.285,24.01,6.385,17.953,0.7651
+tune,Adirondack,checker census + LR filter,80.82,7.306,80.352,23.537,5.906,17.554,0.7124
+tune,Adirondack,checker census excl. self,80.82,8.665,81.372,26.628,7.594,19.441,0.8449
+tune,Adirondack,checker census excl. self + LR filter,80.82,8.422,81.194,26.581,7.423,19.267,0.8266
+tune,Adirondack,checker mutual information,80.82,10.431,80.13,25.82,10.766,22.824,0.7798
+tune,Adirondack,checker mutual information + LR filter,80.82,8.966,79.717,23.809,8.611,21.318,0.7406
+tune,Adirondack,checker mutual information excl. self,80.82,8.754,79.553,26.809,7.513,19.273,0.8215
+tune,Adirondack,checker mutual information excl. self + LR filter,80.82,7.989,79.59,25.475,6.458,18.474,0.7977
+tune,Adirondack,checker MC-CNN,80.82,10.456,82.328,32.791,9.715,21.435,1.1179
+tune,Adirondack,checker MC-CNN + LR filter,80.82,8.742,81.882,30.187,7.199,19.83,0.9462
+tune,Adirondack,checker MC-CNN excl. self,80.82,9.206,79.402,30.532,8.047,19.775,0.9792
+tune,Adirondack,checker MC-CNN excl. self + LR filter,80.82,8.424,79.184,28.818,6.993,18.933,0.8954
+tune,Adirondack,repair block matching via checker block matching,80.82,10.21,79.207,32.083,9.111,20.927,1.1363
+tune,Adirondack,repair block matching via checker census,80.82,10.075,79.187,31.756,8.935,20.68,1.1254
+tune,Adirondack,repair block matching via checker mutual information,80.82,10.187,79.218,31.723,9.197,20.841,1.1261
+tune,Adirondack,repair block matching via checker MC-CNN,80.82,10.255,79.187,32.286,9.159,20.975,1.1449
+tune,Adirondack,repair census via checker block matching,80.82,6.478,75.275,22.348,5.047,15.243,0.6666
+tune,Adirondack,repair census via checker census,80.82,6.364,75.268,21.859,4.986,15.157,0.6511
+tune,Adirondack,repair census via checker mutual information,80.82,6.38,75.312,21.666,5.043,15.185,0.6394
+tune,Adirondack,repair census via checker MC-CNN,80.82,6.397,75.282,22.32,4.914,15.188,0.6643
+tune,Adirondack,repair mutual information via checker block matching,80.82,10.968,79.996,25.339,12.506,26.068,0.8344
+tune,Adirondack,repair mutual information via checker census,80.82,10.505,79.969,23.763,11.96,25.515,0.7796
+tune,Adirondack,repair mutual information via checker mutual information,80.82,10.688,80.006,24.063,12.307,25.806,0.791
+tune,Adirondack,repair mutual information via checker MC-CNN,80.82,10.795,80.013,25.07,12.374,25.959,0.8246
+tune,Adirondack,repair MC-CNN via checker block matching,80.82,8.395,81.757,30.191,6.671,19.409,0.9516
+tune,Adirondack,repair MC-CNN via checker census,80.82,7.976,81.714,29.292,6.031,19.027,0.901
+tune,Adirondack,repair MC-CNN via checker mutual information,80.82,8.179,81.788,29.408,6.449,19.258,0.9061
+tune,Adirondack,repair MC-CNN via checker MC-CNN,80.82,8.288,81.774,29.871,6.55,19.35,0.9381
+tune,Adirondack,perfect pick (upper bound),80.82,3.004,66.447,12.415,1.897,7.384,0.3169
+tune,Jadeplant,single block matching,63.61,30.285,92.881,46.417,29.314,37.579,9.5446
+tune,Jadeplant,single census,63.61,18.702,89.636,30.455,15.59,26.629,4.6966
+tune,Jadeplant,single mutual information,63.61,24.198,91.89,27.294,32.589,34.78,5.598
+tune,Jadeplant,single MC-CNN,63.61,26.499,91.14,40.377,25.667,37.211,6.7121
+tune,Jadeplant,vote (median),63.61,24.387,91.579,36.037,25.058,32.659,5.4219
+tune,Jadeplant,vote (median) + LR filter,63.61,20.916,91.123,32.594,19.621,29.264,4.9534
+tune,Jadeplant,checker block matching,63.61,28.002,93.806,45.427,24.529,35.704,8.2687
+tune,Jadeplant,checker block matching + LR filter,63.61,21.885,92.477,34.835,19.674,30.563,5.6378
+tune,Jadeplant,checker block matching excl. self,63.61,22.582,91.482,33.589,22.651,30.792,6.0316
+tune,Jadeplant,checker block matching excl. self + LR filter,63.61,20.267,91.008,31.367,18.99,28.772,5.1359
+tune,Jadeplant,checker census,63.61,20.115,91.762,31.118,18.514,28.504,5.2069
+tune,Jadeplant,checker census + LR filter,63.61,18.537,91.351,28.903,16.838,27.096,4.5626
+tune,Jadeplant,checker census excl. self,63.61,22.156,91.987,32.191,22.816,30.906,5.9122
+tune,Jadeplant,checker census excl. self + LR filter,63.61,21.025,91.685,30.414,21.831,29.872,5.4117
+tune,Jadeplant,checker mutual information,63.61,22.347,91.823,29.754,25.406,31.555,5.139
+tune,Jadeplant,checker mutual information + LR filter,63.61,19.259,91.134,27.892,19.606,28.563,4.5488
+tune,Jadeplant,checker mutual information excl. self,63.61,22.054,91.48,32.904,21.696,30.775,5.5878
+tune,Jadeplant,checker mutual information excl. self + LR filter,63.61,20.294,91.035,31.499,18.683,29.018,5.0797
+tune,Jadeplant,checker MC-CNN,63.61,25.704,91.857,38.928,25.111,34.96,6.552
+tune,Jadeplant,checker MC-CNN + LR filter,63.61,22.17,91.389,34.705,20.46,31.614,5.5044
+tune,Jadeplant,checker MC-CNN excl. self,63.61,22.869,91.612,34.542,22.491,31.451,6.0385
+tune,Jadeplant,checker MC-CNN excl. self + LR filter,63.61,20.368,91.284,31.825,18.855,29.099,5.2966
+tune,Jadeplant,repair block matching via checker block matching,63.61,22.751,91.565,35.265,21.477,31.26,6.1529
+tune,Jadeplant,repair block matching via checker census,63.61,22.404,91.492,34.766,21.064,30.764,6.074
+tune,Jadeplant,repair block matching via checker mutual information,63.61,22.265,91.505,34.223,21.284,30.723,5.9887
+tune,Jadeplant,repair block matching via checker MC-CNN,63.61,23.253,91.586,36.189,21.896,31.692,6.2384
+tune,Jadeplant,repair census via checker block matching,63.61,18.267,89.938,29.456,15.689,26.358,4.5259
+tune,Jadeplant,repair census via checker census,63.61,18.15,89.887,29.157,15.664,26.252,4.4907
+tune,Jadeplant,repair census via checker mutual information,63.61,18.039,89.896,28.887,15.645,26.151,4.4612
+tune,Jadeplant,repair census via checker MC-CNN,63.61,18.372,89.905,29.556,15.802,26.447,4.5261
+tune,Jadeplant,repair mutual information via checker block matching,63.61,20.313,91.401,27.387,23.0,30.92,4.8648
+tune,Jadeplant,repair mutual information via checker census,63.61,19.809,91.328,26.542,22.396,30.424,4.6536
+tune,Jadeplant,repair mutual information via checker mutual information,63.61,20.101,91.374,26.789,22.948,30.74,4.767
+tune,Jadeplant,repair mutual information via checker MC-CNN,63.61,20.565,91.397,27.499,23.469,31.203,4.8547
+tune,Jadeplant,repair MC-CNN via checker block matching,63.61,23.033,90.778,36.531,20.899,33.951,5.6735
+tune,Jadeplant,repair MC-CNN via checker census,63.61,22.585,90.723,35.799,20.386,33.467,5.5269
+tune,Jadeplant,repair MC-CNN via checker mutual information,63.61,22.693,90.722,35.577,20.895,33.61,5.5138
+tune,Jadeplant,repair MC-CNN via checker MC-CNN,63.61,22.948,90.746,36.2,20.986,33.834,5.641
+tune,Jadeplant,perfect pick (upper bound),63.61,11.337,83.274,17.496,10.764,17.638,2.2506
+tune,Motorcycle,single block matching,79.97,15.179,84.317,29.963,7.054,25.417,1.4965
+tune,Motorcycle,single census,79.97,7.088,80.267,18.108,1.831,14.682,0.7805
+tune,Motorcycle,single mutual information,79.97,14.746,81.778,22.694,11.874,29.768,1.0139
+tune,Motorcycle,single MC-CNN,79.97,10.184,82.77,24.238,4.933,18.878,1.0166
+tune,Motorcycle,vote (median),79.97,10.299,85.275,22.807,5.566,19.153,0.8623
+tune,Motorcycle,vote (median) + LR filter,79.97,9.018,84.466,21.036,4.258,17.83,0.8352
+tune,Motorcycle,checker block matching,79.97,14.636,86.61,29.25,5.498,24.882,1.4643
+tune,Motorcycle,checker block matching + LR filter,79.97,12.112,85.097,24.115,4.577,22.791,1.0478
+tune,Motorcycle,checker block matching excl. self,79.97,10.245,83.233,21.59,4.555,18.638,0.9379
+tune,Motorcycle,checker block matching excl. self + LR filter,79.97,9.174,82.503,20.372,3.676,17.744,0.8572
+tune,Motorcycle,checker census,79.97,9.266,85.208,19.676,2.522,18.897,0.9086
+tune,Motorcycle,checker census + LR filter,79.97,8.816,84.871,19.011,2.646,18.459,0.8378
+tune,Motorcycle,checker census excl. self,79.97,10.35,85.851,21.369,4.251,20.549,0.9713
+tune,Motorcycle,checker census excl. self + LR filter,79.97,9.88,85.4,20.697,4.299,20.134,0.9036
+tune,Motorcycle,checker mutual information,79.97,13.949,83.938,23.087,7.636,25.514,1.0056
+tune,Motorcycle,checker mutual information + LR filter,79.97,12.071,82.907,21.088,6.137,23.697,0.8922
+tune,Motorcycle,checker mutual information excl. self,79.97,11.133,83.955,22.071,5.191,21.165,0.987
+tune,Motorcycle,checker mutual information excl. self + LR filter,79.97,10.067,83.023,20.838,4.132,20.172,0.9018
+tune,Motorcycle,checker MC-CNN,79.97,11.048,85.461,23.978,5.139,20.975,1.0813
+tune,Motorcycle,checker MC-CNN + LR filter,79.97,9.742,84.533,22.088,3.87,19.858,0.9624
+tune,Motorcycle,checker MC-CNN excl. self,79.97,10.134,83.77,22.075,4.202,20.098,0.9961
+tune,Motorcycle,checker MC-CNN excl. self + LR filter,79.97,9.459,83.204,20.958,3.77,19.503,0.9205
+tune,Motorcycle,repair block matching via checker block matching,79.97,12.491,82.794,24.556,5.631,23.186,1.0735
+tune,Motorcycle,repair block matching via checker census,79.97,12.253,82.722,24.182,5.344,22.895,1.0616
+tune,Motorcycle,repair block matching via checker mutual information,79.97,12.429,82.809,24.331,5.65,23.13,1.0583
+tune,Motorcycle,repair block matching via checker MC-CNN,79.97,12.492,82.758,24.875,5.559,23.169,1.0951
+tune,Motorcycle,repair census via checker block matching,79.97,7.261,80.939,18.417,2.18,14.809,0.7895
+tune,Motorcycle,repair census via checker census,79.97,7.176,80.903,18.192,2.157,14.744,0.7743
+tune,Motorcycle,repair census via checker mutual information,79.97,7.136,80.906,18.079,2.197,14.731,0.7713
+tune,Motorcycle,repair census via checker MC-CNN,79.97,7.177,80.93,18.296,2.131,14.75,0.7834
+tune,Motorcycle,repair mutual information via checker block matching,79.97,13.005,80.971,21.611,9.104,27.859,0.9548
+tune,Motorcycle,repair mutual information via checker census,79.97,12.604,80.826,20.972,8.734,27.417,0.9212
+tune,Motorcycle,repair mutual information via checker mutual information,79.97,12.785,80.894,21.147,9.097,27.636,0.9307
+tune,Motorcycle,repair mutual information via checker MC-CNN,79.97,12.738,80.848,21.349,9.038,27.579,0.9461
+tune,Motorcycle,repair MC-CNN via checker block matching,79.97,9.157,82.05,22.881,3.731,18.096,0.9356
+tune,Motorcycle,repair MC-CNN via checker census,79.97,8.747,81.879,22.092,3.256,17.708,0.8996
+tune,Motorcycle,repair MC-CNN via checker mutual information,79.97,8.872,82.009,22.174,3.585,17.854,0.8922
+tune,Motorcycle,repair MC-CNN via checker MC-CNN,79.97,9.023,82.021,22.512,3.667,17.961,0.9223
+tune,Motorcycle,perfect pick (upper bound),79.97,4.145,66.925,10.539,1.321,8.331,0.3766
+tune,MotorcycleE,single block matching,78.77,13.691,83.608,28.821,7.301,23.003,1.2835
+tune,MotorcycleE,single census,78.77,6.732,79.364,17.334,2.151,13.711,0.7576
+tune,MotorcycleE,single mutual information,78.77,16.479,81.479,22.274,16.943,30.07,1.2228
+tune,MotorcycleE,single MC-CNN,78.77,9.775,81.954,23.765,4.564,18.821,0.9971
+tune,MotorcycleE,vote (median),78.77,9.669,84.687,21.679,5.927,17.29,0.824
+tune,MotorcycleE,vote (median) + LR filter,78.77,8.483,84.047,20.027,4.575,16.022,0.8046
+tune,MotorcycleE,checker block matching,78.77,13.051,86.015,27.709,5.585,22.394,1.2545
+tune,MotorcycleE,checker block matching + LR filter,78.77,10.859,84.685,23.137,4.684,20.355,0.9698
+tune,MotorcycleE,checker block matching excl. self,78.77,9.413,82.471,20.493,4.633,16.928,0.8891
+tune,MotorcycleE,checker block matching excl. self + LR filter,78.77,8.564,81.838,19.53,3.815,16.175,0.8361
+tune,MotorcycleE,checker census,78.77,8.324,84.671,18.55,3.215,16.854,0.8378
+tune,MotorcycleE,checker census + LR filter,78.77,7.894,84.545,17.928,3.055,16.316,0.7803
+tune,MotorcycleE,checker census excl. self,78.77,9.391,85.304,20.436,4.619,18.511,0.9085
+tune,MotorcycleE,checker census excl. self + LR filter,78.77,8.998,84.813,19.907,4.499,18.18,0.8578
+tune,MotorcycleE,checker mutual information,78.77,14.55,84.044,22.592,9.994,24.881,1.143
+tune,MotorcycleE,checker mutual information + LR filter,78.77,11.651,83.131,20.319,7.033,21.993,0.8943
+tune,MotorcycleE,checker mutual information excl. self,78.77,10.095,83.543,21.348,5.523,19.206,0.8765
+tune,MotorcycleE,checker mutual information excl. self + LR filter,78.77,9.09,82.77,20.09,4.349,18.097,0.8376
+tune,MotorcycleE,checker MC-CNN,78.77,10.386,85.058,23.421,5.25,19.692,1.0139
+tune,MotorcycleE,checker MC-CNN + LR filter,78.77,9.075,84.136,21.428,4.011,18.416,0.903
+tune,MotorcycleE,checker MC-CNN excl. self,78.77,9.376,83.594,21.295,4.544,18.309,0.9157
+tune,MotorcycleE,checker MC-CNN excl. self + LR filter,78.77,8.634,82.956,19.935,4.137,17.479,0.8489
+tune,MotorcycleE,repair block matching via checker block matching,78.77,11.161,82.228,23.677,5.653,20.628,0.9853
+tune,MotorcycleE,repair block matching via checker census,78.77,10.854,82.134,23.022,5.389,20.254,0.9684
+tune,MotorcycleE,repair block matching via checker mutual information,78.77,11.131,82.308,23.462,5.779,20.627,0.9634
+tune,MotorcycleE,repair block matching via checker MC-CNN,78.77,11.203,82.206,23.957,5.623,20.753,1.0024
+tune,MotorcycleE,repair census via checker block matching,78.77,6.839,80.265,17.55,2.349,13.775,0.7532
+tune,MotorcycleE,repair census via checker census,78.77,6.779,80.231,17.396,2.317,13.725,0.747
+tune,MotorcycleE,repair census via checker mutual information,78.77,6.764,80.229,17.301,2.407,13.728,0.7454
+tune,MotorcycleE,repair census via checker MC-CNN,78.77,6.799,80.255,17.535,2.284,13.757,0.7531
+tune,MotorcycleE,repair mutual information via checker block matching,78.77,13.297,80.718,20.799,11.743,26.796,0.989
+tune,MotorcycleE,repair mutual information via checker census,78.77,12.986,80.597,20.179,11.467,26.43,0.9644
+tune,MotorcycleE,repair mutual information via checker mutual information,78.77,13.158,80.653,20.433,11.755,26.67,0.9696
+tune,MotorcycleE,repair mutual information via checker MC-CNN,78.77,13.152,80.643,20.687,11.727,26.648,0.9897
+tune,MotorcycleE,repair MC-CNN via checker block matching,78.77,8.707,81.407,22.283,3.418,17.942,0.9116
+tune,MotorcycleE,repair MC-CNN via checker census,78.77,8.376,81.277,21.592,3.095,17.625,0.8826
+tune,MotorcycleE,repair MC-CNN via checker mutual information,78.77,8.541,81.342,21.815,3.395,17.811,0.883
+tune,MotorcycleE,repair MC-CNN via checker MC-CNN,78.77,8.6,81.368,21.921,3.418,17.849,0.899
+tune,MotorcycleE,perfect pick (upper bound),78.77,3.969,66.111,10.363,1.424,7.859,0.3826
+tune,Pipes,single block matching,76.03,20.534,94.439,39.611,19.836,27.981,3.1292
+tune,Pipes,single census,76.03,11.553,89.751,24.289,8.089,16.969,1.7214
+tune,Pipes,single mutual information,76.03,15.266,93.283,27.293,18.844,24.846,1.8311
+tune,Pipes,single MC-CNN,76.03,15.562,93.137,31.639,14.406,22.107,2.538
+tune,Pipes,vote (median),76.03,15.674,92.501,30.971,16.604,21.258,2.0217
+tune,Pipes,vote (median) + LR filter,76.03,13.48,91.723,27.697,12.493,19.096,1.8941
+tune,Pipes,checker block matching,76.03,19.503,94.604,38.329,16.45,26.905,2.9216
+tune,Pipes,checker block matching + LR filter,76.03,15.482,92.933,31.25,13.175,23.343,2.2482
+tune,Pipes,checker block matching excl. self,76.03,14.96,93.351,29.501,14.311,20.746,2.2682
+tune,Pipes,checker block matching excl. self + LR filter,76.03,13.247,92.359,27.216,11.735,19.235,2.0292
+tune,Pipes,checker census,76.03,12.818,93.161,26.086,9.698,19.92,1.7944
+tune,Pipes,checker census + LR filter,76.03,12.059,92.355,24.679,9.596,19.175,1.7273
+tune,Pipes,checker census excl. self,76.03,13.888,93.757,27.592,12.613,21.38,1.9718
+tune,Pipes,checker census excl. self + LR filter,76.03,13.203,92.89,26.525,12.631,20.687,1.9216
+tune,Pipes,checker mutual information,76.03,15.121,93.927,28.139,15.185,23.491,1.8146
+tune,Pipes,checker mutual information + LR filter,76.03,13.404,92.729,25.945,12.813,21.688,1.7484
+tune,Pipes,checker mutual information excl. self,76.03,14.384,93.396,28.167,12.884,21.84,1.9757
+tune,Pipes,checker mutual information excl. self + LR filter,76.03,13.383,92.757,27.091,11.396,20.737,1.9322
+tune,Pipes,checker MC-CNN,76.03,16.192,93.896,32.238,14.807,23.825,2.5339
+tune,Pipes,checker MC-CNN + LR filter,76.03,13.885,92.688,29.163,12.333,21.634,2.2172
+tune,Pipes,checker MC-CNN excl. self,76.03,14.942,93.45,29.889,13.817,22.445,2.3234
+tune,Pipes,checker MC-CNN excl. self + LR filter,76.03,13.419,92.426,27.476,11.894,20.979,2.0421
+tune,Pipes,repair block matching via checker block matching,76.03,16.04,92.794,32.005,14.67,23.988,2.3296
+tune,Pipes,repair block matching via checker census,76.03,15.731,92.697,31.391,14.242,23.663,2.2751
+tune,Pipes,repair block matching via checker mutual information,76.03,15.784,92.789,31.355,14.509,23.788,2.2598
+tune,Pipes,repair block matching via checker MC-CNN,76.03,16.134,92.773,32.366,14.643,24.106,2.3878
+tune,Pipes,repair census via checker block matching,76.03,11.427,90.32,23.951,8.752,16.959,1.7208
+tune,Pipes,repair census via checker census,76.03,11.23,90.317,23.547,8.601,16.79,1.686
+tune,Pipes,repair census via checker mutual information,76.03,11.194,90.331,23.347,8.567,16.784,1.6717
+tune,Pipes,repair census via checker MC-CNN,76.03,11.302,90.35,23.757,8.613,16.855,1.7188
+tune,Pipes,repair mutual information via checker block matching,76.03,14.024,92.535,26.315,15.54,23.408,1.8264
+tune,Pipes,repair mutual information via checker census,76.03,13.633,92.479,25.514,14.736,23.037,1.7586
+tune,Pipes,repair mutual information via checker mutual information,76.03,13.773,92.575,25.685,15.191,23.185,1.778
+tune,Pipes,repair mutual information via checker MC-CNN,76.03,13.822,92.574,26.013,15.314,23.213,1.8224
+tune,Pipes,repair MC-CNN via checker block matching,76.03,13.682,92.238,29.308,12.308,20.355,2.255
+tune,Pipes,repair MC-CNN via checker census,76.03,13.267,92.153,28.534,11.607,19.922,2.1911
+tune,Pipes,repair MC-CNN via checker mutual information,76.03,13.276,92.198,28.456,11.942,19.967,2.1887
+tune,Pipes,repair MC-CNN via checker MC-CNN,76.03,13.467,92.204,28.843,12.078,20.176,2.2281
+tune,Pipes,perfect pick (upper bound),76.03,6.801,85.25,14.65,5.989,10.2,0.8624
+tune,Playtable,single block matching,62.45,32.55,90.3,39.647,35.39,44.917,3.2265
+tune,Playtable,single census,62.45,21.957,85.47,27.05,28.878,32.681,2.6337
+tune,Playtable,single mutual information,62.45,24.341,89.461,30.017,41.716,41.118,1.4411
+tune,Playtable,single MC-CNN,62.45,19.321,90.827,36.411,28.955,30.995,1.4159
+tune,Playtable,vote (median),62.45,23.608,89.882,32.785,30.286,35.714,1.6787
+tune,Playtable,vote (median) + LR filter,62.45,20.957,89.762,31.676,27.927,33.134,1.6255
+tune,Playtable,checker block matching,62.45,31.121,90.672,38.853,34.061,43.659,3.1526
+tune,Playtable,checker block matching + LR filter,62.45,26.464,90.254,35.265,30.721,39.558,2.5616
+tune,Playtable,checker block matching excl. self,62.45,24.733,88.983,32.43,32.651,35.842,2.4471
+tune,Playtable,checker block matching excl. self + LR filter,62.45,21.822,88.949,31.231,29.508,33.351,2.1499
+tune,Playtable,checker census,62.45,26.563,88.09,28.935,30.633,38.826,2.7527
+tune,Playtable,checker census + LR filter,62.45,23.657,88.396,28.806,28.141,36.166,2.4094
+tune,Playtable,checker census excl. self,62.45,26.843,89.478,31.421,31.099,39.74,2.4377
+tune,Playtable,checker census excl. self + LR filter,62.45,23.809,89.458,31.771,29.453,36.916,1.961
+tune,Playtable,checker mutual information,62.45,24.998,89.301,30.617,32.631,39.039,2.0184
+tune,Playtable,checker mutual information + LR filter,62.45,22.148,88.96,29.738,29.794,36.34,1.8418
+tune,Playtable,checker mutual information excl. self,62.45,24.359,88.511,31.509,30.157,37.342,2.1785
+tune,Playtable,checker mutual information excl. self + LR filter,62.45,21.917,88.382,31.091,27.894,35.031,2.0352
+tune,Playtable,checker MC-CNN,62.45,22.478,90.415,36.013,31.141,34.95,2.0259
+tune,Playtable,checker MC-CNN + LR filter,62.45,20.187,89.994,34.21,27.925,33.02,1.8169
+tune,Playtable,checker MC-CNN excl. self,62.45,23.305,88.846,33.952,31.467,35.943,2.1846
+tune,Playtable,checker MC-CNN excl. self + LR filter,62.45,22.376,88.671,32.756,29.529,35.304,2.1043
+tune,Playtable,repair block matching via checker block matching,62.45,27.54,89.965,35.797,32.224,40.504,2.6137
+tune,Playtable,repair block matching via checker census,62.45,27.346,89.928,35.425,31.932,40.294,2.6284
+tune,Playtable,repair block matching via checker mutual information,62.45,26.831,89.988,35.25,31.998,39.966,2.4155
+tune,Playtable,repair block matching via checker MC-CNN,62.45,26.859,90.022,36.278,31.951,39.809,2.4606
+tune,Playtable,repair census via checker block matching,62.45,21.417,86.111,27.58,27.249,32.382,2.3715
+tune,Playtable,repair census via checker census,62.45,21.176,86.126,27.263,27.027,32.18,2.3421
+tune,Playtable,repair census via checker mutual information,62.45,20.684,86.103,27.132,26.533,31.794,2.2914
+tune,Playtable,repair census via checker MC-CNN,62.45,20.181,86.14,27.494,26.472,31.213,2.2655
+tune,Playtable,repair mutual information via checker block matching,62.45,23.115,89.123,30.342,37.221,39.611,1.6583
+tune,Playtable,repair mutual information via checker census,62.45,22.658,89.06,29.253,36.734,39.218,1.6333
+tune,Playtable,repair mutual information via checker mutual information,62.45,22.194,89.089,29.415,36.665,38.75,1.5272
+tune,Playtable,repair mutual information via checker MC-CNN,62.45,21.835,89.135,30.338,36.769,38.311,1.4841
+tune,Playtable,repair MC-CNN via checker block matching,62.45,18.013,90.277,34.978,26.534,29.841,1.385
+tune,Playtable,repair MC-CNN via checker census,62.45,17.667,90.243,34.262,26.122,29.544,1.365
+tune,Playtable,repair MC-CNN via checker mutual information,62.45,17.554,90.269,34.31,25.949,29.529,1.3094
+tune,Playtable,repair MC-CNN via checker MC-CNN,62.45,17.852,90.271,34.659,26.442,29.735,1.3561
+tune,Playtable,perfect pick (upper bound),62.45,8.552,79.678,17.426,14.021,16.181,0.5833
+tune,PlaytableP,single block matching,76.97,17.956,90.028,35.034,30.661,26.925,1.4114
+tune,PlaytableP,single census,76.97,12.865,85.027,22.925,24.511,21.057,0.7795
+tune,PlaytableP,single mutual information,76.97,16.109,88.7,23.767,38.609,26.425,0.8524
+tune,PlaytableP,single MC-CNN,76.97,17.471,91.012,34.444,28.289,28.231,1.1211
+tune,PlaytableP,vote (median),76.97,14.997,89.952,29.349,26.978,23.702,0.8457
+tune,PlaytableP,vote (median) + LR filter,76.97,13.577,89.723,28.073,24.48,22.238,0.8197
+tune,PlaytableP,checker block matching,76.97,17.482,90.393,34.086,29.67,26.351,1.3371
+tune,PlaytableP,checker block matching + LR filter,76.97,14.95,89.981,30.395,26.302,24.145,0.9746
+tune,PlaytableP,checker block matching excl. self,76.97,15.403,88.971,28.578,29.044,23.448,0.9977
+tune,PlaytableP,checker block matching excl. self + LR filter,76.97,13.919,88.936,27.32,26.302,22.137,0.8661
+tune,PlaytableP,checker census,76.97,13.225,87.969,23.566,25.641,21.895,0.8576
+tune,PlaytableP,checker census + LR filter,76.97,12.336,88.085,23.394,23.405,21.116,0.7673
+tune,PlaytableP,checker census excl. self,76.97,14.334,89.4,26.429,27.388,23.432,0.9211
+tune,PlaytableP,checker census excl. self + LR filter,76.97,13.851,89.316,26.651,26.325,22.981,0.8782
+tune,PlaytableP,checker mutual information,76.97,14.081,88.753,24.549,28.01,23.982,0.8296
+tune,PlaytableP,checker mutual information + LR filter,76.97,12.817,88.39,23.727,25.467,22.679,0.7674
+tune,PlaytableP,checker mutual information excl. self,76.97,13.84,87.98,26.238,25.347,23.418,0.8702
+tune,PlaytableP,checker mutual information excl. self + LR filter,76.97,13.002,87.89,25.807,23.421,22.56,0.83
+tune,PlaytableP,checker MC-CNN,76.97,17.039,90.251,32.892,28.292,26.398,1.1311
+tune,PlaytableP,checker MC-CNN + LR filter,76.97,14.658,89.755,30.795,24.605,24.189,0.9407
+tune,PlaytableP,checker MC-CNN excl. self,76.97,15.445,88.355,29.959,27.49,24.533,1.0448
+tune,PlaytableP,checker MC-CNN excl. self + LR filter,76.97,13.9,88.062,28.457,24.825,23.082,0.8995
+tune,PlaytableP,repair block matching via checker block matching,76.97,15.481,89.604,31.046,27.698,24.767,1.0583
+tune,PlaytableP,repair block matching via checker census,76.97,15.218,89.601,30.628,27.292,24.485,1.0466
+tune,PlaytableP,repair block matching via checker mutual information,76.97,15.189,89.615,30.358,27.519,24.534,1.0396
+tune,PlaytableP,repair block matching via checker MC-CNN,76.97,15.618,89.673,31.592,27.577,24.936,1.0729
+tune,PlaytableP,repair census via checker block matching,76.97,12.418,85.55,23.393,22.798,20.761,0.7625
+tune,PlaytableP,repair census via checker census,76.97,12.278,85.558,23.081,22.58,20.662,0.7428
+tune,PlaytableP,repair census via checker mutual information,76.97,12.108,85.555,22.922,22.067,20.528,0.7323
+tune,PlaytableP,repair census via checker MC-CNN,76.97,12.298,85.535,23.264,22.45,20.703,0.7487
+tune,PlaytableP,repair mutual information via checker block matching,76.97,14.755,88.41,24.349,33.525,24.974,0.8449
+tune,PlaytableP,repair mutual information via checker census,76.97,14.272,88.366,23.047,32.885,24.513,0.8065
+tune,PlaytableP,repair mutual information via checker mutual information,76.97,14.38,88.416,23.29,33.171,24.664,0.8078
+tune,PlaytableP,repair mutual information via checker MC-CNN,76.97,14.737,88.474,24.279,33.596,24.97,0.8427
+tune,PlaytableP,repair MC-CNN via checker block matching,76.97,15.234,90.42,32.625,24.83,25.986,0.9726
+tune,PlaytableP,repair MC-CNN via checker census,76.97,14.883,90.399,31.917,24.286,25.615,0.9456
+tune,PlaytableP,repair MC-CNN via checker mutual information,76.97,14.909,90.425,31.906,24.412,25.664,0.9446
+tune,PlaytableP,repair MC-CNN via checker MC-CNN,76.97,15.124,90.428,32.287,24.816,25.889,0.9578
+tune,PlaytableP,perfect pick (upper bound),76.97,6.512,78.464,14.435,11.609,11.553,0.3962
+tune,Shelves,single block matching,57.49,46.106,81.816,41.702,67.828,57.765,2.9548
+tune,Shelves,single census,57.49,38.304,77.711,35.874,59.023,49.937,2.6276
+tune,Shelves,single mutual information,57.49,43.566,82.344,37.942,64.198,58.408,2.3695
+tune,Shelves,single MC-CNN,57.49,37.172,76.717,37.543,55.594,49.445,2.4836
+tune,Shelves,vote (median),57.49,40.642,79.516,37.294,61.731,52.57,2.4085
+tune,Shelves,vote (median) + LR filter,57.49,39.879,79.487,36.515,60.712,51.986,2.4286
+tune,Shelves,checker block matching,57.49,43.086,82.601,40.636,62.165,55.73,2.7694
+tune,Shelves,checker block matching + LR filter,57.49,42.356,82.36,39.403,61.666,55.102,2.5692
+tune,Shelves,checker block matching excl. self,57.49,40.148,79.786,37.511,59.803,52.098,2.61
+tune,Shelves,checker block matching excl. self + LR filter,57.49,39.487,79.716,37.002,58.88,51.643,2.432
+tune,Shelves,checker census,57.49,40.641,81.129,36.314,60.925,53.161,2.6258
+tune,Shelves,checker census + LR filter,57.49,40.337,81.262,36.214,60.563,52.9,2.4861
+tune,Shelves,checker census excl. self,57.49,41.225,80.768,36.677,61.831,53.909,2.5859
+tune,Shelves,checker census excl. self + LR filter,57.49,41.092,80.743,36.666,61.742,53.833,2.4964
+tune,Shelves,checker mutual information,57.49,43.304,82.556,38.524,63.404,56.597,2.3437
+tune,Shelves,checker mutual information + LR filter,57.49,42.642,81.957,37.925,62.789,55.952,2.3515
+tune,Shelves,checker mutual information excl. self,57.49,42.432,81.109,38.408,63.299,55.017,2.5808
+tune,Shelves,checker mutual information excl. self + LR filter,57.49,42.02,81.055,38.142,62.703,54.637,2.555
+tune,Shelves,checker MC-CNN,57.49,39.947,79.982,38.19,59.274,53.113,2.5915
+tune,Shelves,checker MC-CNN + LR filter,57.49,39.579,79.807,37.385,59.097,52.778,2.4269
+tune,Shelves,checker MC-CNN excl. self,57.49,40.989,80.339,37.76,61.512,53.631,2.5799
+tune,Shelves,checker MC-CNN excl. self + LR filter,57.49,40.958,80.202,37.169,61.84,53.567,2.5346
+tune,Shelves,repair block matching via checker block matching,57.49,44.499,81.57,40.17,65.691,56.609,2.7633
+tune,Shelves,repair block matching via checker census,57.49,44.443,81.516,40.007,65.674,56.558,2.7596
+tune,Shelves,repair block matching via checker mutual information,57.49,44.565,81.533,40.04,65.825,56.654,2.7574
+tune,Shelves,repair block matching via checker MC-CNN,57.49,44.559,81.587,40.224,65.832,56.689,2.7592
+tune,Shelves,repair census via checker block matching,57.49,38.36,77.977,35.632,59.388,49.951,2.4961
+tune,Shelves,repair census via checker census,57.49,38.285,77.952,35.511,59.281,49.922,2.4815
+tune,Shelves,repair census via checker mutual information,57.49,38.363,78.027,35.484,59.414,50.002,2.4367
+tune,Shelves,repair census via checker MC-CNN,57.49,37.974,78.027,35.645,58.584,49.728,2.4447
+tune,Shelves,repair mutual information via checker block matching,57.49,42.927,81.466,37.554,63.454,57.695,2.4199
+tune,Shelves,repair mutual information via checker census,57.49,42.764,81.366,37.357,63.258,57.569,2.4106
+tune,Shelves,repair mutual information via checker mutual information,57.49,43.033,81.466,37.421,63.781,57.802,2.4048
+tune,Shelves,repair mutual information via checker MC-CNN,57.49,42.569,81.454,37.461,62.839,57.5,2.3952
+tune,Shelves,repair MC-CNN via checker block matching,57.49,37.338,76.584,36.847,56.396,49.418,2.3853
+tune,Shelves,repair MC-CNN via checker census,57.49,37.163,76.568,36.609,56.157,49.289,2.3755
+tune,Shelves,repair MC-CNN via checker mutual information,57.49,37.191,76.555,36.694,56.184,49.372,2.3094
+tune,Shelves,repair MC-CNN via checker MC-CNN,57.49,37.249,76.584,36.741,56.291,49.383,2.3613
+tune,Shelves,perfect pick (upper bound),57.49,28.676,67.315,28.095,43.876,39.247,1.3479
+test,ArtL,single block matching,56.74,25.314,90.32,41.63,23.914,34.638,2.9033
+test,ArtL,single census,56.74,13.745,78.295,22.988,8.081,19.651,1.4008
+test,ArtL,single mutual information,56.74,30.529,87.362,31.999,43.605,43.366,2.825
+test,ArtL,single MC-CNN,56.74,22.258,86.344,32.174,20.105,31.728,1.9356
+test,ArtL,vote (median),56.74,18.694,88.471,29.895,20.007,25.986,1.5644
+test,ArtL,vote (median) + LR filter,56.74,16.186,87.632,27.192,14.421,23.135,1.514
+test,ArtL,checker block matching,56.74,25.067,90.281,41.007,21.918,34.448,2.8619
+test,ArtL,checker block matching + LR filter,56.74,18.387,88.402,30.499,16.198,28.353,1.9263
+test,ArtL,checker block matching excl. self,56.74,18.559,83.464,28.488,18.912,25.506,1.8031
+test,ArtL,checker block matching excl. self + LR filter,56.74,15.981,82.341,26.067,13.363,23.173,1.5926
+test,ArtL,checker census,56.74,14.928,86.083,24.458,9.444,23.431,1.5451
+test,ArtL,checker census + LR filter,56.74,13.877,85.691,23.103,9.286,22.34,1.4349
+test,ArtL,checker census excl. self,56.74,16.846,88.18,26.753,14.981,26.659,1.7038
+test,ArtL,checker census excl. self + LR filter,56.74,16.449,87.801,26.239,15.444,26.179,1.6803
+test,ArtL,checker mutual information,56.74,28.081,89.172,32.019,34.928,39.131,2.5986
+test,ArtL,checker mutual information + LR filter,56.74,19.946,86.936,26.466,19.606,31.463,1.7185
+test,ArtL,checker mutual information excl. self,56.74,18.02,87.466,28.313,15.724,27.403,1.6819
+test,ArtL,checker mutual information excl. self + LR filter,56.74,15.464,85.804,25.243,12.316,24.641,1.5125
+test,ArtL,checker MC-CNN,56.74,22.261,87.449,32.695,19.74,31.519,1.9546
+test,ArtL,checker MC-CNN + LR filter,56.74,17.751,86.039,28.972,14.616,27.33,1.7272
+test,ArtL,checker MC-CNN excl. self,56.74,18.293,85.831,29.52,15.894,27.233,1.8202
+test,ArtL,checker MC-CNN excl. self + LR filter,56.74,16.173,84.76,27.142,12.486,25.065,1.6145
+test,ArtL,repair block matching via checker block matching,56.74,18.544,88.519,30.881,17.293,28.447,1.9482
+test,ArtL,repair block matching via checker census,56.74,17.945,88.319,30.275,15.565,27.565,1.8984
+test,ArtL,repair block matching via checker mutual information,56.74,18.437,88.589,30.733,16.77,28.327,1.9066
+test,ArtL,repair block matching via checker MC-CNN,56.74,18.598,88.571,31.145,17.026,28.535,1.9653
+test,ArtL,repair census via checker block matching,56.74,13.674,79.949,23.09,8.774,19.736,1.4051
+test,ArtL,repair census via checker census,56.74,13.63,79.966,22.879,8.75,19.67,1.3895
+test,ArtL,repair census via checker mutual information,56.74,13.648,79.997,22.793,8.848,19.695,1.3872
+test,ArtL,repair census via checker MC-CNN,56.74,13.673,80.023,22.902,8.908,19.733,1.3868
+test,ArtL,repair mutual information via checker block matching,56.74,22.08,85.326,28.082,24.364,35.477,1.9409
+test,ArtL,repair mutual information via checker census,56.74,21.028,85.121,26.565,22.137,34.282,1.8362
+test,ArtL,repair mutual information via checker mutual information,56.74,21.542,85.295,27.047,23.622,34.94,1.8633
+test,ArtL,repair mutual information via checker MC-CNN,56.74,22.081,85.265,27.805,24.303,35.363,1.9181
+test,ArtL,repair MC-CNN via checker block matching,56.74,18.608,85.656,29.895,16.308,28.246,1.8123
+test,ArtL,repair MC-CNN via checker census,56.74,17.495,85.422,28.557,13.764,27.134,1.6988
+test,ArtL,repair MC-CNN via checker mutual information,56.74,18.1,85.643,29.018,15.249,27.857,1.7349
+test,ArtL,repair MC-CNN via checker MC-CNN,56.74,18.163,85.561,29.262,15.261,27.858,1.763
+test,ArtL,perfect pick (upper bound),56.74,8.703,68.011,15.19,5.489,13.308,0.7358
+test,Piano,single block matching,70.12,21.753,86.097,29.54,31.877,29.581,1.2952
+test,Piano,single census,70.12,16.627,84.434,19.601,23.587,23.419,0.9731
+test,Piano,single mutual information,70.12,26.561,86.914,24.17,46.57,38.324,1.2364
+test,Piano,single MC-CNN,70.12,17.601,84.842,28.278,23.082,26.438,1.0223
+test,Piano,vote (median),70.12,18.754,87.455,25.205,26.924,26.194,0.9502
+test,Piano,vote (median) + LR filter,70.12,18.364,87.118,24.121,26.673,25.571,0.9485
+test,Piano,checker block matching,70.12,20.652,87.315,28.356,29.276,28.455,1.2489
+test,Piano,checker block matching + LR filter,70.12,19.301,87.032,26.212,27.617,27.307,1.067
+test,Piano,checker block matching excl. self,70.12,19.224,85.821,24.827,28.243,26.155,1.1094
+test,Piano,checker block matching excl. self + LR filter,70.12,18.481,85.921,23.876,27.22,25.44,1.0082
+test,Piano,checker census,70.12,17.532,86.459,20.582,25.692,25.177,1.0462
+test,Piano,checker census + LR filter,70.12,17.139,86.613,20.529,25.09,24.784,0.9514
+test,Piano,checker census excl. self,70.12,18.563,86.878,23.479,27.475,26.744,1.0752
+test,Piano,checker census excl. self + LR filter,70.12,18.433,86.799,23.626,27.451,26.557,1.0186
+test,Piano,checker mutual information,70.12,23.837,87.007,23.307,39.111,32.528,1.1489
+test,Piano,checker mutual information + LR filter,70.12,22.446,86.738,22.417,36.455,31.13,1.0819
+test,Piano,checker mutual information excl. self,70.12,18.19,86.416,23.903,26.222,26.463,0.9884
+test,Piano,checker mutual information excl. self + LR filter,70.12,17.725,86.323,23.264,25.338,25.839,0.9687
+test,Piano,checker MC-CNN,70.12,19.109,86.978,28.155,26.731,27.435,1.1408
+test,Piano,checker MC-CNN + LR filter,70.12,18.325,86.882,26.431,25.879,26.63,1.0307
+test,Piano,checker MC-CNN excl. self,70.12,19.362,86.57,25.75,28.437,27.238,1.128
+test,Piano,checker MC-CNN excl. self + LR filter,70.12,18.817,86.466,24.527,27.816,26.667,1.039
+test,Piano,repair block matching via checker block matching,70.12,20.183,85.731,27.049,29.739,28.22,1.1177
+test,Piano,repair block matching via checker census,70.12,19.991,85.67,26.626,29.429,27.984,1.1095
+test,Piano,repair block matching via checker mutual information,70.12,20.354,85.731,26.626,30.426,28.344,1.1152
+test,Piano,repair block matching via checker MC-CNN,70.12,20.158,85.728,27.394,29.586,28.188,1.1161
+test,Piano,repair census via checker block matching,70.12,16.454,84.849,19.969,23.417,23.298,0.9247
+test,Piano,repair census via checker census,70.12,16.358,84.842,19.814,23.322,23.238,0.9179
+test,Piano,repair census via checker mutual information,70.12,17.006,84.9,19.677,24.807,23.642,0.9304
+test,Piano,repair census via checker MC-CNN,70.12,16.289,84.878,19.992,23.049,23.176,0.9186
+test,Piano,repair mutual information via checker block matching,70.12,24.937,86.409,23.944,42.514,36.673,1.1883
+test,Piano,repair mutual information via checker census,70.12,24.641,86.366,23.053,42.159,36.364,1.1708
+test,Piano,repair mutual information via checker mutual information,70.12,24.865,86.437,23.425,42.622,36.617,1.178
+test,Piano,repair mutual information via checker MC-CNN,70.12,24.849,86.416,23.832,42.459,36.571,1.1853
+test,Piano,repair MC-CNN via checker block matching,70.12,17.408,85.154,26.783,23.184,26.015,0.9988
+test,Piano,repair MC-CNN via checker census,70.12,17.172,85.14,26.375,22.828,25.762,0.9819
+test,Piano,repair MC-CNN via checker mutual information,70.12,17.51,85.215,26.409,23.705,26.029,0.9842
+test,Piano,repair MC-CNN via checker MC-CNN,70.12,17.442,85.151,26.695,23.375,26.023,0.9968
+test,Piano,perfect pick (upper bound),70.12,10.097,75.007,14.104,14.131,15.732,0.4798
+test,PianoL,single block matching,23.95,37.33,88.018,45.541,47.9,47.373,3.9659
+test,PianoL,single census,23.95,28.239,84.014,29.987,38.895,36.068,4.6148
+test,PianoL,single mutual information,23.95,70.384,91.287,65.739,79.935,80.421,8.5402
+test,PianoL,single MC-CNN,23.95,27.986,86.713,33.734,38.306,38.671,4.1655
+test,PianoL,vote (median),23.95,31.919,88.502,37.475,43.776,40.738,3.098
+test,PianoL,vote (median) + LR filter,23.95,27.995,86.935,32.281,38.291,37.225,2.9079
+test,PianoL,checker block matching,23.95,38.265,89.326,45.382,48.215,47.787,4.8902
+test,PianoL,checker block matching + LR filter,23.95,30.903,87.14,35.198,40.608,41.956,3.4597
+test,PianoL,checker block matching excl. self,23.95,33.828,87.803,37.87,45.388,41.993,4.6825
+test,PianoL,checker block matching excl. self + LR filter,23.95,28.026,86.444,31.916,37.932,37.206,3.7722
+test,PianoL,checker census,23.95,32.248,86.939,33.446,43.553,41.302,4.9425
+test,PianoL,checker census + LR filter,23.95,28.087,86.634,29.935,38.113,38.105,3.6583
+test,PianoL,checker census excl. self,23.95,32.999,88.351,36.93,43.896,43.113,4.6919
+test,PianoL,checker census excl. self + LR filter,23.95,30.026,87.978,34.402,40.482,40.942,3.7047
+test,PianoL,checker mutual information,23.95,59.033,90.896,57.325,66.908,67.89,7.5523
+test,PianoL,checker mutual information + LR filter,23.95,35.217,87.287,38.401,44.276,47.136,3.6936
+test,PianoL,checker mutual information excl. self,23.95,32.31,87.986,37.759,43.322,42.902,3.4926
+test,PianoL,checker mutual information excl. self + LR filter,23.95,28.757,86.168,32.042,39.331,39.862,3.0652
+test,PianoL,checker MC-CNN,23.95,31.335,88.366,36.197,42.457,42.017,4.4887
+test,PianoL,checker MC-CNN + LR filter,23.95,28.328,87.007,32.989,38.397,39.35,3.5966
+test,PianoL,checker MC-CNN excl. self,23.95,32.165,87.151,36.444,43.273,42.1,4.4727
+test,PianoL,checker MC-CNN excl. self + LR filter,23.95,29.597,86.215,32.938,40.13,39.67,3.6677
+test,PianoL,repair block matching via checker block matching,23.95,31.495,85.849,35.619,42.201,42.634,3.1604
+test,PianoL,repair block matching via checker census,23.95,30.949,85.688,34.327,41.769,41.998,3.1097
+test,PianoL,repair block matching via checker mutual information,23.95,31.942,85.939,36.252,42.411,43.054,3.2596
+test,PianoL,repair block matching via checker MC-CNN,23.95,31.267,85.971,35.523,42.06,42.55,3.1214
+test,PianoL,repair census via checker block matching,23.95,26.864,85.176,28.874,36.874,35.277,3.6548
+test,PianoL,repair census via checker census,23.95,26.68,85.115,28.795,36.591,35.127,3.6531
+test,PianoL,repair census via checker mutual information,23.95,26.941,85.122,28.922,37.106,35.355,3.6566
+test,PianoL,repair census via checker MC-CNN,23.95,26.424,85.14,28.633,36.182,34.955,3.6248
+test,PianoL,repair mutual information via checker block matching,23.95,38.865,87.283,42.884,47.704,52.37,3.8769
+test,PianoL,repair mutual information via checker census,23.95,37.382,87.032,40.444,45.973,50.403,3.8083
+test,PianoL,repair mutual information via checker mutual information,23.95,38.421,87.305,41.944,47.972,51.866,3.8411
+test,PianoL,repair mutual information via checker MC-CNN,23.95,37.479,87.254,42.124,46.034,51.011,3.813
+test,PianoL,repair MC-CNN via checker block matching,23.95,27.122,85.333,32.481,37.082,37.836,3.5596
+test,PianoL,repair MC-CNN via checker census,23.95,26.798,85.186,31.865,36.642,37.533,3.5371
+test,PianoL,repair MC-CNN via checker mutual information,23.95,27.154,85.416,32.446,37.15,37.871,3.5573
+test,PianoL,repair MC-CNN via checker MC-CNN,23.95,27.03,85.391,32.237,36.95,37.755,3.5434
+test,PianoL,perfect pick (upper bound),23.95,19.577,74.462,20.845,27.407,26.699,1.3992
+test,Playroom,single block matching,66.26,25.673,92.869,34.766,32.433,38.351,2.5692
+test,Playroom,single census,66.26,16.678,88.435,21.918,19.787,27.952,1.3161
+test,Playroom,single mutual information,66.26,22.486,92.457,24.645,38.31,40.526,1.2704
+test,Playroom,single MC-CNN,66.26,19.928,91.042,30.464,22.333,33.5,1.6068
+test,Playroom,vote (median),66.26,18.945,91.895,26.829,22.984,31.365,1.2853
+test,Playroom,vote (median) + LR filter,66.26,17.289,91.727,24.59,21.587,30.046,1.2291
+test,Playroom,checker block matching,66.26,24.663,93.039,33.963,29.976,37.156,2.5379
+test,Playroom,checker block matching + LR filter,66.26,20.704,92.491,28.421,26.308,34.081,1.6671
+test,Playroom,checker block matching excl. self,66.26,20.225,91.03,26.717,26.405,31.951,1.6159
+test,Playroom,checker block matching excl. self + LR filter,66.26,18.441,90.838,24.565,24.208,30.545,1.3806
+test,Playroom,checker census,66.26,18.701,90.949,23.329,24.431,31.34,1.4552
+test,Playroom,checker census + LR filter,66.26,17.375,90.97,22.118,22.607,30.319,1.2591
+test,Playroom,checker census excl. self,66.26,19.719,91.859,24.806,26.533,33.075,1.4398
+test,Playroom,checker census excl. self + LR filter,66.26,18.61,91.763,24.148,25.818,32.447,1.2925
+test,Playroom,checker mutual information,66.26,21.651,92.11,25.569,31.89,36.438,1.4327
+test,Playroom,checker mutual information + LR filter,66.26,19.156,91.595,23.428,27.664,34.31,1.2179
+test,Playroom,checker mutual information excl. self,66.26,19.949,91.708,25.242,27.1,33.316,1.4737
+test,Playroom,checker mutual information excl. self + LR filter,66.26,18.472,91.483,24.635,23.903,32.0,1.3885
+test,Playroom,checker MC-CNN,66.26,21.246,92.087,30.399,26.157,34.437,1.7545
+test,Playroom,checker MC-CNN + LR filter,66.26,18.887,91.799,27.44,23.513,32.588,1.4829
+test,Playroom,checker MC-CNN excl. self,66.26,20.257,91.716,27.593,26.755,33.212,1.6695
+test,Playroom,checker MC-CNN excl. self + LR filter,66.26,18.522,91.463,25.242,24.715,31.941,1.4116
+test,Playroom,repair block matching via checker block matching,66.26,21.395,92.32,29.035,27.923,34.995,1.6931
+test,Playroom,repair block matching via checker census,66.26,20.963,92.267,28.678,26.735,34.568,1.6738
+test,Playroom,repair block matching via checker mutual information,66.26,20.884,92.365,28.554,27.486,34.794,1.6211
+test,Playroom,repair block matching via checker MC-CNN,66.26,21.273,92.333,29.612,27.59,34.984,1.7032
+test,Playroom,repair census via checker block matching,66.26,16.411,88.762,21.907,19.782,27.863,1.2457
+test,Playroom,repair census via checker census,66.26,16.194,88.748,21.573,19.489,27.687,1.2205
+test,Playroom,repair census via checker mutual information,66.26,16.132,88.739,21.192,19.904,27.702,1.1979
+test,Playroom,repair census via checker MC-CNN,66.26,16.096,88.731,21.921,19.041,27.589,1.2373
+test,Playroom,repair mutual information via checker block matching,66.26,20.893,92.016,23.871,34.533,38.9,1.2217
+test,Playroom,repair mutual information via checker census,66.26,20.499,91.899,22.933,34.276,38.523,1.1658
+test,Playroom,repair mutual information via checker mutual information,66.26,20.622,91.965,23.187,34.412,38.737,1.167
+test,Playroom,repair mutual information via checker MC-CNN,66.26,20.716,91.982,23.711,34.322,38.74,1.2016
+test,Playroom,repair MC-CNN via checker block matching,66.26,18.345,90.921,28.174,21.071,32.124,1.4977
+test,Playroom,repair MC-CNN via checker census,66.26,17.656,90.876,27.219,19.969,31.539,1.3945
+test,Playroom,repair MC-CNN via checker mutual information,66.26,17.894,90.949,27.326,20.752,31.845,1.3863
+test,Playroom,repair MC-CNN via checker MC-CNN,66.26,18.132,90.915,27.791,20.923,32.004,1.4429
+test,Playroom,perfect pick (upper bound),66.26,8.061,83.41,11.692,9.508,15.839,0.5264
+test,Recycle,single block matching,76.04,15.422,79.763,36.976,11.928,24.873,1.2416
+test,Recycle,single census,76.04,9.222,81.839,27.095,6.063,17.774,0.7239
+test,Recycle,single mutual information,76.04,16.884,81.911,27.006,18.016,31.716,0.9682
+test,Recycle,single MC-CNN,76.04,12.407,88.676,35.291,9.362,21.51,0.9114
+test,Recycle,vote (median),76.04,11.213,87.56,31.242,8.194,19.966,0.7048
+test,Recycle,vote (median) + LR filter,76.04,10.212,86.954,29.868,7.265,18.981,0.674
+test,Recycle,checker block matching,76.04,15.028,83.869,36.554,11.627,24.632,1.0875
+test,Recycle,checker block matching + LR filter,76.04,13.176,83.153,33.297,9.899,23.151,0.8717
+test,Recycle,checker block matching excl. self,76.04,12.924,84.09,32.411,10.531,21.734,0.918
+test,Recycle,checker block matching excl. self + LR filter,76.04,11.372,83.492,30.554,8.642,20.568,0.7784
+test,Recycle,checker census,76.04,11.382,84.067,27.933,8.635,20.855,0.8114
+test,Recycle,checker census + LR filter,76.04,10.656,83.941,27.506,7.789,20.214,0.7121
+test,Recycle,checker census excl. self,76.04,12.32,84.166,30.01,9.6,22.383,0.8171
+test,Recycle,checker census excl. self + LR filter,76.04,11.66,83.972,29.723,8.743,21.989,0.7504
+test,Recycle,checker mutual information,76.04,14.022,81.329,28.127,12.466,25.12,0.9065
+test,Recycle,checker mutual information + LR filter,76.04,12.381,81.02,26.937,10.29,23.612,0.7263
+test,Recycle,checker mutual information excl. self,76.04,11.728,82.239,29.976,8.422,21.444,0.7597
+test,Recycle,checker mutual information excl. self + LR filter,76.04,11.198,82.186,29.439,7.942,20.837,0.7318
+test,Recycle,checker MC-CNN,76.04,13.329,87.362,34.276,10.407,23.032,0.9593
+test,Recycle,checker MC-CNN + LR filter,76.04,11.867,86.783,32.211,8.805,21.817,0.8247
+test,Recycle,checker MC-CNN excl. self,76.04,12.614,83.808,32.346,9.623,22.142,0.8879
+test,Recycle,checker MC-CNN excl. self + LR filter,76.04,11.528,83.286,30.663,8.485,21.248,0.7775
+test,Recycle,repair block matching via checker block matching,76.04,13.503,79.104,33.744,10.216,23.389,0.9692
+test,Recycle,repair block matching via checker census,76.04,13.276,79.112,33.22,10.051,23.086,0.9623
+test,Recycle,repair block matching via checker mutual information,76.04,13.445,79.108,33.386,10.187,23.294,0.9641
+test,Recycle,repair block matching via checker MC-CNN,76.04,13.436,79.135,33.841,10.147,23.277,0.9691
+test,Recycle,repair census via checker block matching,76.04,9.249,82.144,27.471,6.227,17.751,0.6779
+test,Recycle,repair census via checker census,76.04,9.163,82.136,27.291,6.107,17.706,0.6631
+test,Recycle,repair census via checker mutual information,76.04,9.089,82.14,27.036,6.081,17.674,0.6486
+test,Recycle,repair census via checker MC-CNN,76.04,9.224,82.147,27.494,6.197,17.74,0.6804
+test,Recycle,repair mutual information via checker block matching,76.04,14.319,81.622,26.387,13.762,29.189,0.8046
+test,Recycle,repair mutual information via checker census,76.04,14.033,81.176,25.796,13.526,28.892,0.7907
+test,Recycle,repair mutual information via checker mutual information,76.04,14.174,81.622,26.1,13.655,29.074,0.7804
+test,Recycle,repair mutual information via checker MC-CNN,76.04,14.191,81.629,26.252,13.68,29.028,0.8023
+test,Recycle,repair MC-CNN via checker block matching,76.04,11.259,88.017,33.724,8.08,20.676,0.8074
+test,Recycle,repair MC-CNN via checker census,76.04,10.819,87.823,32.743,7.588,20.285,0.7658
+test,Recycle,repair MC-CNN via checker mutual information,76.04,10.939,88.013,33.028,7.77,20.453,0.7639
+test,Recycle,repair MC-CNN via checker MC-CNN,76.04,11.156,88.078,33.167,8.044,20.574,0.8003
+test,Recycle,perfect pick (upper bound),76.04,4.905,66.557,14.222,3.476,9.81,0.3067
+test,Teddy,single block matching,86.12,11.565,85.36,32.114,6.153,17.293,0.9435
+test,Teddy,single census,86.12,7.528,82.523,22.61,0.834,11.732,0.7031
+test,Teddy,single mutual information,86.12,8.777,81.631,21.489,6.241,19.12,0.6215
+test,Teddy,single MC-CNN,86.12,10.631,86.552,30.712,4.254,17.801,0.7471
+test,Teddy,vote (median),86.12,9.82,86.956,27.515,5.093,14.812,0.6633
+test,Teddy,vote (median) + LR filter,86.12,8.593,86.796,25.675,4.009,13.62,0.5898
+test,Teddy,checker block matching,86.12,10.812,86.724,31.347,4.134,16.626,0.9277
+test,Teddy,checker block matching + LR filter,86.12,9.151,86.336,28.201,2.874,15.216,0.6939
+test,Teddy,checker block matching excl. self,86.12,9.329,84.435,27.177,3.545,14.202,0.8062
+test,Teddy,checker block matching excl. self + LR filter,86.12,8.179,84.297,25.802,2.416,13.242,0.6488
+test,Teddy,checker census,86.12,7.94,86.158,23.097,1.388,13.37,0.7447
+test,Teddy,checker census + LR filter,86.12,7.261,86.302,22.214,1.276,12.806,0.599
+test,Teddy,checker census excl. self,86.12,8.492,84.745,24.427,2.802,14.433,0.7231
+test,Teddy,checker census excl. self + LR filter,86.12,7.898,84.895,23.656,2.733,13.994,0.5941
+test,Teddy,checker mutual information,86.12,9.056,83.122,24.037,4.574,16.212,0.6677
+test,Teddy,checker mutual information + LR filter,86.12,8.046,83.36,22.713,3.66,15.235,0.5815
+test,Teddy,checker mutual information excl. self,86.12,9.256,84.563,25.904,3.966,15.109,0.7339
+test,Teddy,checker mutual information excl. self + LR filter,86.12,8.622,84.28,24.989,3.25,14.433,0.6643
+test,Teddy,checker MC-CNN,86.12,10.464,86.568,30.304,4.198,16.54,0.7719
+test,Teddy,checker MC-CNN + LR filter,86.12,8.973,86.236,27.962,2.97,15.242,0.6506
+test,Teddy,checker MC-CNN excl. self,86.12,9.475,84.346,27.832,3.777,15.23,0.7633
+test,Teddy,checker MC-CNN excl. self + LR filter,86.12,8.465,84.202,26.237,2.728,14.328,0.6516
+test,Teddy,repair block matching via checker block matching,86.12,9.794,85.028,28.718,4.768,15.771,0.7195
+test,Teddy,repair block matching via checker census,86.12,9.681,84.967,28.364,4.56,15.59,0.7128
+test,Teddy,repair block matching via checker mutual information,86.12,9.615,85.045,28.295,4.656,15.607,0.6924
+test,Teddy,repair block matching via checker MC-CNN,86.12,9.921,85.061,29.171,4.832,15.906,0.7107
+test,Teddy,repair census via checker block matching,86.12,6.989,83.244,21.879,0.954,11.443,0.5831
+test,Teddy,repair census via checker census,86.12,6.949,83.233,21.791,0.916,11.411,0.5809
+test,Teddy,repair census via checker mutual information,86.12,6.857,83.216,21.607,0.916,11.329,0.5758
+test,Teddy,repair census via checker MC-CNN,86.12,6.996,83.288,21.921,0.94,11.449,0.5763
+test,Teddy,repair mutual information via checker block matching,86.12,8.127,81.759,21.254,5.237,18.382,0.5945
+test,Teddy,repair mutual information via checker census,86.12,7.988,81.698,20.836,5.024,18.235,0.5917
+test,Teddy,repair mutual information via checker mutual information,86.12,8.067,81.792,20.994,5.221,18.318,0.5894
+test,Teddy,repair mutual information via checker MC-CNN,86.12,8.117,81.831,21.263,5.269,18.372,0.5863
+test,Teddy,repair MC-CNN via checker block matching,86.12,9.195,86.374,28.757,2.909,16.353,0.6662
+test,Teddy,repair MC-CNN via checker census,86.12,8.976,86.286,28.319,2.586,16.09,0.6637
+test,Teddy,repair MC-CNN via checker mutual information,86.12,9.053,86.374,28.361,2.959,16.256,0.6442
+test,Teddy,repair MC-CNN via checker MC-CNN,86.12,9.134,86.325,28.485,3.055,16.31,0.6583
+test,Teddy,perfect pick (upper bound),86.12,3.617,71.923,12.182,0.597,6.687,0.2689
+test,Vintage,single block matching,55.81,31.663,90.611,34.55,54.788,43.77,3.6955
+test,Vintage,single census,55.81,28.786,88.898,27.609,50.726,40.488,3.1092
+test,Vintage,single mutual information,55.81,34.437,91.197,31.318,57.259,48.703,1.9723
+test,Vintage,single MC-CNN,55.81,28.443,90.683,33.385,46.058,42.849,2.535
+test,Vintage,vote (median),55.81,26.473,89.841,28.219,45.254,39.064,1.8239
+test,Vintage,vote (median) + LR filter,55.81,25.952,89.383,26.295,44.969,38.514,1.6569
+test,Vintage,checker block matching,55.81,30.875,90.791,34.626,52.117,44.022,3.5027
+test,Vintage,checker block matching + LR filter,55.81,28.424,90.021,30.769,48.692,42.334,2.2444
+test,Vintage,checker block matching excl. self,55.81,28.934,90.198,28.68,50.184,41.764,2.7988
+test,Vintage,checker block matching excl. self + LR filter,55.81,27.518,89.81,26.458,47.987,40.81,1.8421
+test,Vintage,checker census,55.81,29.092,89.976,28.439,50.599,41.769,3.0336
+test,Vintage,checker census + LR filter,55.81,27.18,89.48,26.611,47.638,40.547,1.9684
+test,Vintage,checker census excl. self,55.81,28.768,90.195,29.132,49.42,42.042,2.6594
+test,Vintage,checker census excl. self + LR filter,55.81,27.674,90.021,27.678,48.163,41.257,2.0743
+test,Vintage,checker mutual information,55.81,31.94,90.784,31.358,52.536,45.724,1.9416
+test,Vintage,checker mutual information + LR filter,55.81,29.722,89.83,28.034,50.931,43.783,1.5829
+test,Vintage,checker mutual information excl. self,55.81,27.579,90.011,29.487,46.387,41.404,1.978
+test,Vintage,checker mutual information excl. self + LR filter,55.81,27.244,89.57,28.077,47.057,40.835,2.1449
+test,Vintage,checker MC-CNN,55.81,29.619,90.423,33.315,49.055,43.302,2.7794
+test,Vintage,checker MC-CNN + LR filter,55.81,28.084,89.785,30.727,47.803,42.041,2.096
+test,Vintage,checker MC-CNN excl. self,55.81,29.338,89.824,30.837,50.514,42.318,2.7878
+test,Vintage,checker MC-CNN excl. self + LR filter,55.81,27.806,89.376,28.82,47.967,41.343,1.9506
+test,Vintage,repair block matching via checker block matching,55.81,28.372,89.844,31.08,48.68,41.857,2.2909
+test,Vintage,repair block matching via checker census,55.81,28.281,89.806,30.818,48.584,41.728,2.2977
+test,Vintage,repair block matching via checker mutual information,55.81,28.379,89.851,30.862,48.531,41.934,2.1493
+test,Vintage,repair block matching via checker MC-CNN,55.81,28.41,89.879,31.243,48.736,41.801,2.3218
+test,Vintage,repair census via checker block matching,55.81,26.892,88.915,26.458,47.041,39.475,1.9669
+test,Vintage,repair census via checker census,55.81,26.91,88.87,26.276,46.99,39.48,1.9308
+test,Vintage,repair census via checker mutual information,55.81,27.117,88.908,26.151,47.371,39.707,1.7283
+test,Vintage,repair census via checker MC-CNN,55.81,26.897,88.915,26.573,46.894,39.443,1.9619
+test,Vintage,repair mutual information via checker block matching,55.81,31.32,90.444,28.354,53.386,46.034,1.7645
+test,Vintage,repair mutual information via checker census,55.81,31.18,90.361,27.748,53.29,45.887,1.6448
+test,Vintage,repair mutual information via checker mutual information,55.81,31.312,90.423,28.111,53.496,46.017,1.6249
+test,Vintage,repair mutual information via checker MC-CNN,55.81,31.344,90.458,28.511,53.394,46.075,1.7397
+test,Vintage,repair MC-CNN via checker block matching,55.81,27.813,90.146,30.879,47.067,42.052,2.2078
+test,Vintage,repair MC-CNN via checker census,55.81,27.672,90.136,30.013,46.967,41.899,2.0361
+test,Vintage,repair MC-CNN via checker mutual information,55.81,27.871,90.125,30.019,47.291,42.083,1.8854
+test,Vintage,repair MC-CNN via checker MC-CNN,55.81,27.78,90.195,30.604,46.998,42.035,2.1022
+test,Vintage,perfect pick (upper bound),55.81,16.882,82.677,11.557,33.092,25.965,0.699
+test,teddy2003,single block matching,86.38,11.783,85.895,32.873,5.996,17.371,0.9942
+test,teddy2003,single census,86.38,8.003,83.913,24.836,1.01,12.322,0.7511
+test,teddy2003,single mutual information,86.38,8.755,81.781,22.526,5.805,18.302,0.6343
+test,teddy2003,single MC-CNN,86.38,11.131,86.881,32.398,4.549,17.975,0.7969
+test,teddy2003,vote (median),86.38,10.058,87.385,28.617,5.059,14.93,0.6997
+test,teddy2003,vote (median) + LR filter,86.38,8.896,87.236,27.089,3.839,13.828,0.6284
+test,teddy2003,checker block matching,86.38,11.142,87.13,32.229,4.316,16.811,0.9762
+test,teddy2003,checker block matching + LR filter,86.38,9.554,86.859,29.267,3.057,15.484,0.7459
+test,teddy2003,checker block matching excl. self,86.38,9.715,85.048,28.494,3.665,14.566,0.8496
+test,teddy2003,checker block matching excl. self + LR filter,86.38,8.617,84.915,27.263,2.611,13.687,0.6925
+test,teddy2003,checker census,86.38,8.494,87.551,25.185,1.725,13.815,0.8103
+test,teddy2003,checker census + LR filter,86.38,7.817,87.673,24.28,1.601,13.229,0.6521
+test,teddy2003,checker census excl. self,86.38,8.966,85.098,25.988,2.917,14.633,0.7919
+test,teddy2003,checker census excl. self + LR filter,86.38,8.354,85.253,25.236,2.785,14.145,0.6449
+test,teddy2003,checker mutual information,86.38,9.279,83.57,25.245,4.563,16.077,0.6975
+test,teddy2003,checker mutual information + LR filter,86.38,8.34,83.775,24.048,3.685,15.161,0.6174
+test,teddy2003,checker mutual information excl. self,86.38,9.623,85.009,27.408,3.921,15.312,0.7881
+test,teddy2003,checker mutual information excl. self + LR filter,86.38,8.988,84.782,26.626,3.172,14.623,0.707
+test,teddy2003,checker MC-CNN,86.38,10.924,86.914,31.709,4.431,16.797,0.8263
+test,teddy2003,checker MC-CNN + LR filter,86.38,9.457,86.743,29.429,3.245,15.536,0.7004
+test,teddy2003,checker MC-CNN excl. self,86.38,9.821,84.76,29.005,3.859,15.422,0.8026
+test,teddy2003,checker MC-CNN excl. self + LR filter,86.38,8.859,84.694,27.537,2.844,14.569,0.694
+test,teddy2003,repair block matching via checker block matching,86.38,10.044,85.691,29.661,4.515,15.869,0.7629
+test,teddy2003,repair block matching via checker census,86.38,9.924,85.635,29.36,4.311,15.674,0.7558
+test,teddy2003,repair block matching via checker mutual information,86.38,9.866,85.707,29.213,4.454,15.689,0.7332
+test,teddy2003,repair block matching via checker MC-CNN,86.38,10.176,85.713,30.112,4.639,15.979,0.7499
+test,teddy2003,repair census via checker block matching,86.38,7.53,84.5,24.147,1.141,12.07,0.6297
+test,teddy2003,repair census via checker census,86.38,7.487,84.517,24.036,1.127,12.023,0.6284
+test,teddy2003,repair census via checker mutual information,86.38,7.371,84.528,23.792,1.141,11.929,0.6204
+test,teddy2003,repair census via checker MC-CNN,86.38,7.542,84.566,24.271,1.141,12.085,0.6233
+test,teddy2003,repair mutual information via checker block matching,86.38,8.304,81.825,22.535,5.068,17.789,0.6243
+test,teddy2003,repair mutual information via checker census,86.38,8.183,81.775,22.228,4.888,17.673,0.6222
+test,teddy2003,repair mutual information via checker mutual information,86.38,8.236,81.831,22.315,5.054,17.732,0.6192
+test,teddy2003,repair mutual information via checker MC-CNN,86.38,8.291,81.864,22.625,5.09,17.759,0.6135
+test,teddy2003,repair MC-CNN via checker block matching,86.38,9.707,86.759,30.434,3.152,16.609,0.7202
+test,teddy2003,repair MC-CNN via checker census,86.38,9.495,86.709,29.983,2.95,16.347,0.7157
+test,teddy2003,repair MC-CNN via checker mutual information,86.38,9.554,86.815,29.922,3.192,16.47,0.6929
+test,teddy2003,repair MC-CNN via checker MC-CNN,86.38,9.645,86.798,30.103,3.349,16.545,0.707
+test,teddy2003,perfect pick (upper bound),86.38,4.092,72.987,14.122,0.693,7.13,0.2934
+test,cones2003,single block matching,90.1,8.69,85.334,26.323,6.145,12.977,0.8472
+test,cones2003,single census,90.1,4.231,76.23,14.422,0.949,6.37,0.4372
+test,cones2003,single mutual information,90.1,4.337,79.552,13.118,5.334,10.126,0.462
+test,cones2003,single MC-CNN,90.1,8.428,82.192,23.976,6.679,13.825,0.6671
+test,cones2003,vote (median),90.1,6.14,84.682,19.314,4.975,8.94,0.4947
+test,cones2003,vote (median) + LR filter,90.1,5.294,84.275,17.583,2.847,7.909,0.4743
+test,cones2003,checker block matching,90.1,8.4,86.167,25.479,5.334,12.719,0.8283
+test,cones2003,checker block matching + LR filter,90.1,6.123,85.284,19.705,2.782,10.66,0.5801
+test,cones2003,checker block matching excl. self,90.1,6.01,80.772,18.163,4.468,8.804,0.5449
+test,cones2003,checker block matching excl. self + LR filter,90.1,5.129,80.426,16.71,2.497,7.976,0.4988
+test,cones2003,checker census,90.1,4.499,84.26,14.913,1.225,8.246,0.4841
+test,cones2003,checker census + LR filter,90.1,4.384,84.185,14.559,1.382,8.075,0.4605
+test,cones2003,checker census excl. self,90.1,5.159,84.797,16.479,3.206,9.22,0.544
+test,cones2003,checker census excl. self + LR filter,90.1,4.99,84.491,16.064,3.197,9.05,0.5046
+test,cones2003,checker mutual information,90.1,5.159,83.141,15.353,4.367,10.154,0.4773
+test,cones2003,checker mutual information + LR filter,90.1,4.575,82.709,14.511,2.579,9.394,0.4512
+test,cones2003,checker mutual information excl. self,90.1,5.859,82.88,18.108,3.795,10.039,0.5448
+test,cones2003,checker mutual information excl. self + LR filter,90.1,5.287,82.418,17.142,2.156,9.329,0.5048
+test,cones2003,checker MC-CNN,90.1,8.131,84.908,23.207,6.688,12.879,0.6508
+test,cones2003,checker MC-CNN + LR filter,90.1,6.206,84.335,19.739,3.16,11.052,0.5555
+test,cones2003,checker MC-CNN excl. self,90.1,6.273,82.609,19.186,4.818,10.493,0.574
+test,cones2003,checker MC-CNN excl. self + LR filter,90.1,5.397,82.243,17.552,2.699,9.62,0.5142
+test,cones2003,repair block matching via checker block matching,90.1,6.29,84.421,20.217,3.27,10.803,0.589
+test,cones2003,repair block matching via checker census,90.1,6.184,84.416,19.996,2.911,10.61,0.5832
+test,cones2003,repair block matching via checker mutual information,90.1,6.114,84.416,19.695,3.114,10.652,0.5738
+test,cones2003,repair block matching via checker MC-CNN,90.1,6.477,84.456,20.904,3.27,10.994,0.6027
+test,cones2003,repair census via checker block matching,90.1,4.315,76.912,14.59,1.345,6.492,0.4408
+test,cones2003,repair census via checker census,90.1,4.232,76.892,14.343,1.336,6.421,0.4367
+test,cones2003,repair census via checker mutual information,90.1,4.21,76.802,14.265,1.336,6.412,0.4365
+test,cones2003,repair census via checker MC-CNN,90.1,4.325,76.907,14.635,1.345,6.496,0.4429
+test,cones2003,repair mutual information via checker block matching,90.1,4.315,79.241,13.703,3.528,9.907,0.4664
+test,cones2003,repair mutual information via checker census,90.1,4.205,79.221,13.323,3.519,9.768,0.4611
+test,cones2003,repair mutual information via checker mutual information,90.1,4.239,79.216,13.428,3.528,9.834,0.462
+test,cones2003,repair mutual information via checker MC-CNN,90.1,4.321,79.206,13.719,3.538,9.893,0.4687
+test,cones2003,repair MC-CNN via checker block matching,90.1,6.562,81.68,20.76,3.316,12.09,0.5831
+test,cones2003,repair MC-CNN via checker census,90.1,6.25,81.65,19.999,2.801,11.678,0.5669
+test,cones2003,repair MC-CNN via checker mutual information,90.1,6.297,81.66,20.03,3.114,11.804,0.5672
+test,cones2003,repair MC-CNN via checker MC-CNN,90.1,6.469,81.71,20.474,3.335,11.976,0.5773
+test,cones2003,perfect pick (upper bound),90.1,2.39,66.091,8.006,0.903,3.79,0.2374
