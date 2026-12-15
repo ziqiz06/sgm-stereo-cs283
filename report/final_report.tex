@@ -33,245 +33,296 @@ Harvard University, CS283 Final Project\\
 
 %%%%%%%%% ABSTRACT
 \begin{abstract}
-Semi-Global Matching (SGM)~\cite{hirschmuller2008stereo} estimates
-how far each pixel shifts between two stereo images. It uses dynamic
-programming to gather matching evidence along paths in several
-directions, then combines that evidence to choose a disparity for each
-pixel. This paper reimplements the core SGM algorithm to compare four
-matching costs and test a repair step for census disparities that fail
-the left--right consistency check. We tune the method on eight MiddEval3
-pairs and evaluate it on seven held-out pairs.
-With SAD, using eight paths instead of one reduced streaking on Teddy
-and lowered mean bad-1 from 32.9\% to 24.1\% across the held-out pairs.
-Bad-1 measures the percentage of visible pixels with more than one
-pixel of disparity error. Census gave the lowest error among the four
-matching costs, at 17.3\% (15.0\% on the pixels OpenCV's tuned
-\texttt{StereoSGBM} answers, against OpenCV's 19.0\%). For pixels where
-census failed the consistency check, we used a pretrained MC-CNN to
-choose among alternative estimates that passed their own checks. This
-repair step lowered mean bad-1 to 16.5\% and improved six of the seven
-held-out pairs. Other matching costs gave similar results when used to
-choose the replacement. An oracle that used ground truth to choose the
-best of the four estimates at each pixel achieved 10.3\% bad-1.
+Semi-Global Matching (SGM)~\cite{hirschmuller2008stereo} estimates how far
+corresponding pixels shift between two stereo images. It uses dynamic
+programming to aggregate matching costs along paths in several directions,
+then combines those costs to choose a disparity for each pixel. This paper
+reimplements the core SGM algorithm to compare four matching costs and test
+a repair step for census estimates that fail the left--right consistency
+check. We tune the method on eight MiddEval3 pairs and evaluate it on seven
+held-out pairs.
+
+With SAD, eight paths produced less streaking than one on Teddy and lowered
+mean bad-1 from 32.9\% to 24.1\% across the held-out pairs. Here, bad-1
+measures the percentage of visible pixels with more than one pixel of
+disparity error. Census gave the lowest mean bad-1 of the four costs at
+17.3\%. On visible pixels where tuned OpenCV \texttt{StereoSGBM} returned an
+estimate, SGM with census scored 15.0\% and OpenCV scored 19.0\%. Where the
+census estimate failed the consistency check, we used a pretrained MC-CNN to
+choose among alternatives that passed their own checks. This repair step
+lowered mean bad-1 to 16.5\% and improved six of the seven held-out pairs.
+Other matching costs gave similar results when used to choose the
+replacement. An oracle that used ground truth to choose the best of the
+four estimates at each pixel achieved 10.3\% bad-1.
 \end{abstract}
 
 %%%%%%%%% BODY TEXT
 \section{Introduction}
 
-Stereo matching recovers depth from two horizontally offset cameras. After rectification, a
-scene point at pixel $(x,y)$ in the left image projects to $(x-d,y)$ in the right image when it
-is visible in both views, and its depth is $Z=fB/d$ for focal length $f$ and baseline $B$. The
-task is to estimate the \emph{disparity} $d$ at every pixel. Single pixels are ambiguous:
-uniform walls, repeated patterns and radiometric differences between the cameras produce many
-equally good matches, and pixels near depth edges are often visible in only one view.
+Stereo matching recovers depth from two horizontally offset cameras. After
+rectification, a point at $(x,y)$ in the left image appears at $(x-d,y)$
+in the right image if it is visible in both views. Its depth is $Z=fB/d$,
+where $f$ is the focal length and $B$ is the baseline. The goal is to
+estimate the \emph{disparity} $d$ at each pixel. Uniform surfaces and repeated
+patterns can make several matches look equally good, and differences in
+brightness can make true matches look different. Near edges, some
+points are visible in only one view.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{pipeline.pdf}
-\caption{Overview. Each matching cost is run through the same SGM (8 paths, winner-takes-all,
-sub-pixel refinement) for the left and the right view, and each result is checked for
-left--right (LR) consistency. Repair (Sec.~\ref{sec:repair}) keeps census where it is
-consistent; elsewhere MC-CNN's raw cost ranks the other costs' consistent estimates, and if
-there are none the census value is kept. Blue: from Hirschm\"uller~\cite{hirschmuller2008stereo};
-orange: added in this project.}
+\caption{Overview. Each matching cost uses the same SGM pipeline for both
+views: eight aggregation paths, winner-takes-all selection and sub-pixel
+refinement. We check each result for left--right (LR) consistency. The repair
+step (Sec.~\ref{sec:repair}) keeps census where it passes the check. Elsewhere,
+MC-CNN ranks the consistent alternatives by raw cost. If none passes, we keep
+the census estimate. Blue marks steps from
+Hirschm\"uller~\cite{hirschmuller2008stereo}, and orange marks additions in
+this project.}
 \label{fig:pipeline}
 \end{figure*}
 
 \paragraph{Historical context.}
-Scharstein and Szeliski~\cite{scharstein2002taxonomy} divide dense stereo into matching-cost
-computation, aggregation, optimisation and refinement. \emph{Local} methods average costs over
-a window and are fast, but blur depth edges and fail on textureless surfaces. \emph{Global}
-methods minimise a 2D energy with a data and a smoothness term using graph
-cuts~\cite{boykov2001fast} or belief propagation~\cite{sun2003stereo}; they led the Middlebury
-benchmark but were slow and memory hungry. \emph{Scanline} methods~\cite{ohta1985stereo} solve
-the energy exactly along each row with dynamic programming: evidence propagates along a row,
-but rows are optimised independently, so neighbouring rows can disagree and produce streaks.
-For matching costs, intensity differences assume equal brightness in both cameras.
-Birchfield and Tomasi~\cite{birchfield1998pixel} made them insensitive to image sampling;
-census~\cite{zabih1994census} compares only the \emph{order} of intensities in a window; and
-mutual information (MI)~\cite{viola1997alignment,kim2003visual} models an arbitrary global
-intensity mapping between the views.
+Scharstein and Szeliski~\cite{scharstein2002taxonomy} divide dense stereo
+into four steps: computing matching costs, aggregating costs, choosing
+disparities and refining the result. \emph{Local} methods aggregate costs
+over a window. They are fast, but they can blur depth edges or struggle
+with surfaces with little texture. \emph{Global} methods combine matching
+costs and a smoothness penalty in a 2D energy and minimise it using methods
+such as graph cuts~\cite{boykov2001fast} and belief
+propagation~\cite{sun2003stereo}. They performed well on Middlebury but
+required more time and memory. \emph{Scanline} methods~\cite{ohta1985stereo}
+use dynamic programming along each row. Optimising rows independently can
+give neighbouring rows different disparities, causing streaks.
 
-\paragraph{The replicated paper.}
-SGM~\cite{hirschmuller2005accurate,hirschmuller2008stereo} sums 1D dynamic programs along 8 or
-16 directions. Aggregating along several orientations reduces the streaking of independent
-scanlines while keeping a run time linear in the cost volume. It uses a hierarchical MI cost
-(HMI) for radiometric robustness and cleans the result with median filtering, a left--right
-check, peak removal and hole interpolation. It was among the most accurate methods on
-Middlebury at a fraction of the cost of global methods, and is now standard in robotics,
-driving and aerial mapping; OpenCV's \texttt{StereoSGBM}~\cite{bradski2000opencv} is a widely
-used variant.
+Matching costs differ in how they compare pixels between the two views.
+Plain intensity differences work best when brightness is similar in both
+views. Birchfield and Tomasi~\cite{birchfield1998pixel} designed a cost
+that is less sensitive to where a feature falls on the pixel grid.
+Census~\cite{zabih1994census} compares the order of intensities within a
+window. Mutual information (MI)~\cite{viola1997alignment,kim2003visual}
+uses which intensity values tend to occur together across the two views.
+
+\paragraph{The original SGM method.}
+SGM~\cite{hirschmuller2005accurate,hirschmuller2008stereo} adds the costs
+from dynamic programs along 8 or 16 directions. Using several directions
+reduces scanline streaking while keeping runtime linear in the size of the
+cost volume. The original method uses hierarchical mutual information
+(HMI) to handle brightness differences. It also uses median filtering,
+a left--right check, peak removal and hole interpolation. SGM was among
+the most accurate methods on Middlebury and ran faster than many global
+methods. It is used in robotics, driving and aerial mapping. OpenCV's
+\texttt{StereoSGBM}~\cite{bradski2000opencv} is a widely used variant.
 
 \paragraph{Later work.}
-Hirschm\"uller and Scharstein~\cite{hirschmuller2009evaluation} found census to be the most
-robust cost under radiometric changes. Learned costs followed: MC-CNN~\cite{zbontar2016stereo}
-trains a siamese network to score whether two $11\times11$ patches match and feeds the score
-into an SGM-style pipeline, and end-to-end networks such as RAFT-Stereo~\cite{lipson2021raft}
-now predict disparity directly. A separate line of work estimates the \emph{confidence} of a
-disparity, \eg from the left--right check or the shape of the cost curve~\cite{hu2012quantitative}.
+Hirschm\"uller and Scharstein~\cite{hirschmuller2009evaluation} found census
+to be the most robust cost in their tests of brightness changes.
+MC-CNN~\cite{zbontar2016stereo} trains a Siamese network to score matches
+between $11\times11$ patches and uses those scores in an SGM-style pipeline.
+End-to-end networks such as RAFT-Stereo~\cite{lipson2021raft} predict
+disparity directly. Other work estimates confidence in a disparity from
+signals such as the left--right check or the shape of the cost
+curve~\cite{hu2012quantitative}.
 
 \paragraph{This project.}
-We re-implement the core of SGM, verify it with unit tests, tune it on eight MiddEval3
-pairs~\cite{scharstein2014high} and evaluate it on seven others, against a tuned OpenCV SGBM.
-We then compare four matching costs inside the same SGM. Finally we ask a focused question:
-\emph{can the different error patterns of these costs repair census disparities that fail the
-left--right check, without additional training?} We measure the gain on held-out pairs and compare it
+We reimplement the core of SGM, check it with unit tests and compare it
+with tuned OpenCV SGBM. We tune on eight MiddEval3
+pairs~\cite{scharstein2014high} and evaluate on seven held-out pairs. We
+compare four matching costs within the same SGM pipeline and test whether
+other estimates can improve census disparities that fail the left--right
+check. We measure the improvement on the held-out pairs and compare it
 with a ground-truth oracle.
 
 %------------------------------------------------------------------------
 \section{Methods}
 
 \subsection{Matching costs}
-A matching cost $C(\mathbf{p},d)$ measures how badly pixel $\mathbf{p}=(x,y)$ in the left image
-matches $(x-d,y)$ in the right image, for $d\in\{0,\dots,D-1\}$; together the costs form an
-$H\times W\times D$ volume. We compare four.
+A matching cost $C(\mathbf{p},d)$ measures how poorly pixel
+$\mathbf{p}=(x,y)$ in the left image matches $(x-d,y)$ in the right image.
+For $d\in\{0,\dots,D-1\}$, the costs form an $H\times W\times D$ volume.
+We compare four costs.
 
-\textbf{Locally mean-centred SAD.} The sum of absolute grey-level differences over a
-$5\times5$ window, after subtracting each image's $9\times9$ local mean. Several MiddEval3 pairs
-differ in exposure or lighting between views, which breaks plain SAD
+\textbf{Locally mean-centred SAD.} After subtracting the mean of a
+$9\times9$ neighbourhood around each pixel, SAD sums the absolute
+intensity differences over a $5\times5$ window. Subtracting the local
+mean helps when exposure or lighting differs between views
 (Sec.~\ref{sec:res-core}). We call this cost ``SAD'' below.
 
-\textbf{Census}~\cite{zabih1994census}. Each pixel gets a 48-bit descriptor recording which
-neighbours in its $7\times7$ neighbourhood are darker than the centre; the cost is the Hamming
-distance between descriptors, summed over a $5\times5$ matching window.
+\textbf{Census}~\cite{zabih1994census}. Each pixel has a 48-bit descriptor
+that records which neighbours in a $7\times7$ window are darker than the
+centre. We sum the Hamming distances between descriptors over a
+$5\times5$ matching window.
 
-\textbf{Hierarchical mutual information (the paper's cost).} Following Sec.~2.1
-of~\cite{hirschmuller2008stereo}, the cost is
+\textbf{Hierarchical mutual information (HMI).} We follow
+Sec.~2.1 of~\cite{hirschmuller2008stereo} and use the cost
 $C_{MI}(\mathbf{p},d) = -h_{I_1}(I_{1\mathbf{p}}) - h_{I_2}(I_{2\mathbf{q}})
- + h_{I_1,I_2}(I_{1\mathbf{p}}, I_{2\mathbf{q}})$ with $\mathbf{q}=(x-d,y)$, where each $h$ is
-the negative log of a joint or marginal intensity distribution, Gaussian-smoothed
-($\sigma=1$) before and after the logarithm. The distribution needs a disparity map, so, as in
-the paper, we start from a random disparity at $1/16$ of the input resolution, iterate three
-times, and refine through $1/8$, $1/4$ and $1/2$ to the input resolution, each level using the
-SGM result of the coarser one. We use grey levels only.
+ + h_{I_1,I_2}(I_{1\mathbf{p}}, I_{2\mathbf{q}})$,
+where $\mathbf{q}=(x-d,y)$. Each $h$ is based on the negative log of a joint
+or marginal intensity distribution. We apply Gaussian smoothing
+($\sigma=1$) before and after taking the logarithm. Estimating these
+distributions requires a disparity map. We start with a random map at
+$1/16$ of the input resolution and run three iterations there, then
+move through $1/8$, $1/4$ and $1/2$ resolution to the input resolution,
+using the SGM result from the previous level at each step (grey
+levels only).
 
-\textbf{MC-CNN}~\cite{zbontar2016stereo}. We use the ``fast'' network of CNES's Pandora
-implementation~\cite{cnes2020mccnn,cournet2020pandora} in PyTorch~\cite{paszke2019pytorch};
-the cost is the negative cosine similarity of the two patches' learned features. CNES's
-Middlebury checkpoint was trained on most of our test scenes, so we use its checkpoint trained
-on the satellite images of the 2019 Data Fusion Contest~\cite{bosch2019semantic}.
+\textbf{MC-CNN}~\cite{zbontar2016stereo}. We use the ``fast'' network from
+CNES's Pandora implementation~\cite{cnes2020mccnn,cournet2020pandora} in
+PyTorch~\cite{paszke2019pytorch}. The cost is the negative cosine similarity
+between the learned features of two patches. CNES's Middlebury checkpoint
+was trained on most of our evaluation scenes, so we use the checkpoint
+trained on satellite images from the 2019 Data Fusion
+Contest~\cite{bosch2019semantic}.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{paths.pdf}
-\caption{Number of aggregation paths (SAD cost, legacy Teddy). One left-to-right path leaves
-horizontal streaks and smears the left border; adding paths reduces them. Table~\ref{tab:core}
-gives the held-out averages.}
+\caption{Effect of the number of aggregation paths on legacy Teddy with SAD.
+A single left-to-right path leaves horizontal streaks and smears the left
+border. Adding paths reduces these effects. Table~\ref{tab:core} gives the
+held-out averages.}
 \label{fig:paths}
 \end{figure*}
 
 \subsection{Semi-global aggregation and the left--right check}
 \label{sec:sgm}
-SGM approximately minimises the 2D energy
+SGM approximates the minimisation of the 2D energy
 \begin{multline}
 E(D)=\sum_{\mathbf{p}}\Big(C(\mathbf{p},D_\mathbf{p})
  +\sum_{\mathbf{q}\in N_\mathbf{p}} P_1\,\big[|D_\mathbf{p}-D_\mathbf{q}|=1\big]\\
  +\sum_{\mathbf{q}\in N_\mathbf{p}} P_2\,\big[|D_\mathbf{p}-D_\mathbf{q}|>1\big]\Big),
 \end{multline}
-where $P_1$ penalises one-pixel disparity changes (slanted surfaces) and the larger, fixed
-$P_2$ penalises bigger jumps (depth edges). Exact 2D minimisation is NP-hard, so SGM solves it
-along 1D paths. With $L'(\cdot)=L_\mathbf{r}(\mathbf{p}-\mathbf{r},\cdot)$ the previous pixel on
-a path in direction $\mathbf{r}$ (eq.~13 in~\cite{hirschmuller2008stereo}):
+where $N_\mathbf{p}$ is the set of neighbours of $\mathbf{p}$. The penalty
+$P_1$ applies to disparity changes of one pixel, and the larger penalty
+$P_2$ applies to bigger changes. Exact minimisation in 2D is NP-hard in
+general, so SGM uses dynamic programming along 1D paths. Let
+$L'(\cdot)=L_\mathbf{r}(\mathbf{p}-\mathbf{r},\cdot)$ be the cost at the
+previous pixel along direction $\mathbf{r}$ (Eq.~13
+in~\cite{hirschmuller2008stereo}):
 \begin{multline}
 L_\mathbf{r}(\mathbf{p},d) = C(\mathbf{p},d) + \min\big(L'(d),\, L'(d-1)+P_1,\\
 L'(d+1)+P_1,\, \min_i L'(i)+P_2\big) - \min_k L'(k).
 \label{eq:lr}
 \end{multline}
-The last term keeps values bounded. The paths are summed,
-$S(\mathbf{p},d)=\sum_\mathbf{r} L_\mathbf{r}(\mathbf{p},d)$, so each pixel receives evidence from
-8 directions, which is what lets SGM fill in regions a window cannot resolve. The disparity is
-$D_\mathbf{p}=\arg\min_d S(\mathbf{p},d)$, refined by a parabola through $S$ at $d-1,d,d+1$.
+The last term keeps the values bounded. We add the costs from the eight
+directions,
+$S(\mathbf{p},d)=\sum_\mathbf{r} L_\mathbf{r}(\mathbf{p},d)$.
+This brings in evidence beyond the local matching window. We choose
+$D_\mathbf{p}=\arg\min_d S(\mathbf{p},d)$ and refine it by fitting a
+parabola to the costs at $d-1,d,d+1$.
 
-\textbf{Left--right check.} We compute the right view's disparity $D_R$ by mirroring both images
-and swapping them, so the same code treats the right view as a base image, then mirroring the
-result back. A pixel is consistent if following its correspondence to the right image and back
-returns within one pixel: $|D_\mathbf{p}-D_R(x-\mathrm{round}(D_\mathbf{p}),y)|\le1$ (eq.~15);
-correspondences that fall outside the right image are inconsistent. We use the flag as a
-confidence signal only: single-cost results keep all their disparities.
+\textbf{Left--right check.} To compute the right-view disparity $D_R$,
+we mirror and swap the two images, run the same code, then mirror the
+result back. The estimates are consistent at a pixel if
+$|D_\mathbf{p}-D_R(x-\mathrm{round}(D_\mathbf{p}),y)|\le1$
+(Eq.~15 in~\cite{hirschmuller2008stereo}). A correspondence outside the
+right image fails the check. The single-cost maps keep their estimates
+even where the check fails.
 
-\textbf{Not implemented.} The paper's $3\times3$ median filter, peak removal, hole
-interpolation, intensity-consistent selection, 16 paths and its multi-baseline and large-image
-extensions. Our maps are therefore dense and unfiltered.
+\textbf{Implementation scope.} We leave out the original method's
+$3\times3$ median filter, peak removal, hole interpolation,
+intensity-consistent selection, 16-path setting, and multi-baseline and
+large-image extensions. Our single-cost maps are dense and unfiltered.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{tuning.pdf}
-\caption{Mean bad-1 on the eight tuning pairs for SGM with SAD ($5\times5$ window, $9\times9$
-mean removal). $P_2=8$ was also tried and is essentially tied (23.6\%).}
+\caption{Mean bad-1 on the eight tuning pairs for SGM with SAD
+($5\times5$ matching window and $9\times9$ local mean window).
+We also tested $P_2=8$, which gave a similar result (23.6\%).}
 \label{fig:tuning}
 \end{figure}
 
 \subsection{Extension: repairing inconsistent pixels}
 \label{sec:repair}
-SGM with $K=4$ costs gives four estimates $D^{(k)}_\mathbf{p}$ per pixel, each with an LR flag.
-On the held-out pairs all four agree within 1\,px on only 62\% of visible pixels. An
-\emph{oracle} that picks the estimate closest to the ground truth at each pixel reaches 10.3\%
-bad-1, the lowest error achievable by choosing among these four estimates.
+The four matching costs give four estimates $D^{(k)}_\mathbf{p}$ per pixel,
+each with an LR flag. On the held-out pairs, all four estimates agree within
+1\,px at 62\% of visible pixels. An \emph{oracle} that picks the estimate
+closest to ground truth at each pixel achieves 10.3\% bad-1. This is the
+lowest error possible when choosing freely among the four estimates.
 
-\textbf{Judges.} Any cost $j$ can rank the estimates by its \emph{raw}, pre-aggregation cost
-$C_j(\mathbf{p},\mathrm{round}(D^{(k)}_\mathbf{p}))$, \ie by local matching evidence alone. We use
-the raw cost because, before sub-pixel refinement, a judge's own estimate minimises its
-aggregated cost by construction. We first tried judging at every pixel, with and without the
-judge's own estimate and with and without discarding LR-inconsistent estimates (16 variants).
+\textbf{Judges.} Each cost $j$ can rank the estimates using its raw
+cost $C_j(\mathbf{p},\mathrm{round}(D^{(k)}_\mathbf{p}))$, before path
+aggregation. We use the raw cost because each method's own integer
+estimate minimises its aggregated cost, so ranking by aggregated cost
+would always favour the judge's own estimate. We tested 16 variants that
+rank estimates at every pixel, varying whether to include the judge's
+own estimate and whether to exclude estimates that fail the LR check.
 
-\textbf{Repair.} We keep the census estimate wherever it passes the LR check. Where it fails,
-we consider the other estimates that pass their own checks (MC-CNN's own included) and select
-the one with the lowest raw MC-CNN cost; if none passes, we keep census. The base cost, judge
-and rule were selected among 32 judge and repair variants on the tuning pairs only; the repair rule
-requires no additional training.
+\textbf{Repair.} We keep the census estimate wherever it passes the LR
+check. Where census fails, we take the other estimates that pass their
+own checks, including the MC-CNN estimate, and choose the one with the
+lowest raw MC-CNN cost. If no alternative passes, we keep census. We
+selected the base cost, judge and rule from 32 variants using only the
+tuning pairs. The repair rule requires no additional training.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{qualitative.pdf}
-\caption{Disparity maps on the MiddEval3 Teddy pair (held out), with bad-1 on visible pixels.
-Black in the OpenCV map is ``no estimate''; black in the ground truth is ``unknown''. Our maps
-are dense, including the noisy strip at the left border, which has no counterpart in the right
-image.}
+\caption{Disparity maps for the held-out MiddEval3 Teddy pair, with bad-1
+on visible pixels. Black marks missing estimates in the OpenCV map and
+unknown disparities in the ground truth. Our maps also show estimates
+along the noisy left border, where there is no match in the right image.}
 \label{fig:qualitative}
 \end{figure*}
 
 \subsection{Data, metrics and reproduction}
 \label{sec:eval}
-We use the 15 pairs of the public MiddEval3 training set~\cite{scharstein2014high} at quarter
-resolution (from $347\times277$ to $741\times497$ pixels, up to 190 disparities). We tune on eight (Adirondack,
-Jadeplant, Motorcycle, MotorcycleE, Pipes, Playtable, PlaytableP, Shelves) and report the other
-seven (ArtL~\cite{scharstein2007learning}, Piano, PianoL, Playroom, Recycle, Teddy, Vintage). As
-supplemental results we also report the legacy Teddy and Cones pairs ($450\times375$) that the
-paper evaluated~\cite{scharstein2003high}; MiddEval3 also contains a version of the same Teddy
-scene.
+We use all 15 pairs from the public MiddEval3 training
+set~\cite{scharstein2014high} at quarter resolution
+($347\times277$ to $741\times497$ pixels, with up to 190 disparities).
+We tune on eight pairs (Adirondack, Jadeplant, Motorcycle, MotorcycleE,
+Pipes, Playtable, PlaytableP, Shelves) and evaluate on the other seven
+(ArtL~\cite{scharstein2007learning}, Piano, PianoL, Playroom, Recycle,
+Teddy, Vintage). We also report results on the legacy Teddy and Cones
+pairs ($450\times375$) used in the original SGM
+evaluation~\cite{scharstein2003high}. MiddEval3 includes another version
+of the Teddy scene.
 
-\textbf{Metric.} bad-1 is the percentage of pixels in an evaluation mask whose absolute
-disparity error exceeds one input-resolution pixel; our primary mask is the visible pixels with
-ground truth. We score against the quarter-resolution ground truth
-(the official MiddEval3 evaluation scores at full resolution). Missing estimates count as
-errors. We average per pair, giving each pair equal weight. We also report bad-0.5 and bad-1
-on occluded pixels and on two subsets of visible pixels: \emph{depth edges} (within 4\,px of a
-ground-truth jump $>2$) and \emph{low texture} (local standard deviation $<4$ grey levels in a
-$9\times9$ window).
+\textbf{Metrics.} Bad-1 is the percentage of pixels in an evaluation mask
+with absolute disparity error greater than one pixel at the input
+resolution. Our main mask contains visible pixels with ground truth.
+We score at quarter resolution, while the official MiddEval3 evaluation
+scores at full resolution. Missing estimates count as errors. We compute
+the score for each pair first and then average, giving each pair equal
+weight. We also report bad-0.5 and break down bad-1 by region: occluded
+pixels, visible pixels within 4\,px of a ground-truth disparity jump
+greater than 2\,px, and visible low-texture pixels (local standard
+deviation below 4 grey levels in a $9\times9$ window).
 
-\textbf{Tuning.} For SGM with SAD we searched in three stages (51 settings): window size
-$\{1,3,5,7,9\}$ and mean window $\{\text{off},9,15\}$; then $P_1\in\{1,2,4,8\}$,
-$P_2\in\{16,32,64,128\}$ and the paper's intensity-adaptive $P_2$; then the window again. The
-best was window 5, mean window 9, $P_1=2$, $P_2=16$, fixed $P_2$. For the other costs we
-searched $P_1\in\{\frac14,\frac12,1,2\}s$ and $P_2\in\{1,2,4,8,16\}s$, where $s$ is the
-cost's median contrast (median over pixels of the median minus the minimum cost), giving
-$(P_1,P_2)=(13.8,55.0)$ for census, $(2.8,11.2)$ for HMI and $(0.29,1.17)$ for MC-CNN. OpenCV
-5.1.0 \texttt{StereoSGBM} in 8-direction mode (\texttt{MODE\_HH}) was tuned on the same pairs
-over block size and $P_i=m_i\cdot\text{channels}\cdot\text{block}^2$ (best: block 5, $m_1=4$,
-$m_2=32$), with uniqueness and speckle filtering off. OpenCV treats
-\texttt{disp12MaxDiff}$\le0$ as 1, so its left--right check stays active.
+\textbf{Tuning.} For SAD, we tested 51 settings in three stages. First,
+we varied the matching window size $\{1,3,5,7,9\}$ and the local mean
+window $\{\text{off},9,15\}$. Next, we tested $P_1\in\{1,2,4,8\}$,
+$P_2\in\{16,32,64,128\}$ and the paper's intensity-adaptive $P_2$. We then
+revisited the matching window size. The best setting used a $5\times5$
+matching window, a $9\times9$ local mean window, $P_1=2$ and a fixed
+$P_2=16$. For the other costs, we tested
+$P_1\in\{\frac14,\frac12,1,2\}s$ and $P_2\in\{1,2,4,8,16\}s$.
+To compute $s$, we subtract the minimum cost from the median cost over
+disparities at each pixel, then take the median across pixels. The chosen
+$(P_1,P_2)$ values were $(13.8,55.0)$ for census, $(2.8,11.2)$ for HMI and
+$(0.29,1.17)$ for MC-CNN. We tuned OpenCV 5.1.0 \texttt{StereoSGBM} in
+eight-direction mode (\texttt{MODE\_HH}) on the same pairs and varied the
+block size and the multipliers in
+$P_i=m_i\cdot\text{channels}\cdot\text{block}^2$. The best setting used
+block size 5, $m_1=4$ and $m_2=32$, with uniqueness and speckle filtering
+off. OpenCV treats \texttt{disp12MaxDiff}$\le0$ as 1, so its left--right
+check stays active.
 
-\textbf{Implementation and tests.} The code is Python with NumPy~\cite{harris2020numpy};
-Eq.~\ref{eq:lr} is compiled with Numba~\cite{lam2015numba}. Unit tests check that (a) the
-aggregation equals a literal loop implementation of Eq.~\ref{eq:lr} in all 8 directions on a
-random $7\times9\times6$ volume (to $10^{-3}$); (b) on a $40\times80$ random texture shifted by
-5\,px, SAD+SGM and census+SGM return exactly 5 at every interior pixel, and the sub-pixel value
-stays within 0.25\,px of 5; (c) the parabola places a known minimum between the right integers;
-(d) the mirrored right disparity passes the LR check on that shift and fails where we plant a
-disagreement; (e) the judge and repair rules pick the expected estimate on hand-made cases. All
-pass.
+\textbf{Implementation and tests.} The code uses Python and
+NumPy~\cite{harris2020numpy}. We compile the aggregation step
+(Eq.~\ref{eq:lr}) with Numba~\cite{lam2015numba} and checked that it matches
+a direct loop implementation within $10^{-3}$ in all eight directions
+on a random $7\times9\times6$ cost volume. On a $40\times80$ random texture
+shifted by 5\,px, SGM with SAD and SGM with census both returned exactly
+5\,px at every interior pixel before refinement. After sub-pixel
+refinement, the estimates stayed within 0.25\,px of 5. We also checked
+that the parabola places a known minimum between the correct integers,
+that the LR check passes on the shifted pair and fails where we insert
+a disagreement, and that the judge and repair rules choose the expected
+estimates in hand-made examples. All tests pass.
 
-\textbf{Reproduction.} Run from the repository root:
+\textbf{Reproduction.} Run these commands from the repository root.
 {\small
 \begin{verbatim}
 pip install -r requirements.txt
@@ -282,18 +333,20 @@ python scripts/run_fusion.py
 python scripts/make_report_figures.py
 \end{verbatim}
 }
-\noindent The evaluation and summary scripts reproduce Table~\ref{tab:core}, the fusion script
-Tables~\ref{tab:fusion} and~\ref{tab:paper}, and the last script every figure. The README gives
-the full workflow, including the tuning commands.
+\noindent The evaluation and summary scripts reproduce Table~\ref{tab:core}.
+The fusion script reproduces Tables~\ref{tab:fusion} and~\ref{tab:paper},
+and the last script generates all figures. The README gives the full
+workflow, including the tuning commands.
 
 %------------------------------------------------------------------------
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{repair.pdf}
-\caption{Repair on PianoL. Census errors in red, occluded pixels grey. A quarter of the pixels
-fail census's LR check (black). Where a consistent alternative exists, MC-CNN picks one;
-changed pixels that become correct are blue and those that become wrong are orange. Net effect:
-$-1.8$ points.}
+\caption{Repair on PianoL. Red shows census errors, grey shows occluded
+pixels, and black in the consistency panel shows the quarter of pixels
+where census fails the LR check. MC-CNN chooses a replacement where a
+consistent alternative exists. Blue shows pixels that become correct, and
+orange shows pixels that become wrong. Bad-1 drops by 1.8 percentage points.}
 \label{fig:repair}
 \end{figure*}
 
@@ -316,8 +369,9 @@ SGM, 8 paths (default)       & 24.1 & 33.7 & 0.80\\
 \quad without mean removal   & 47.6 & 57.8 & 1.61\\
 \bottomrule
 \end{tabular}
-\caption{Core SGM ablations, mean over the 7 held-out MiddEval3 pairs (\% of visible pixels).
-Time per pair for one view on an Apple M3 CPU.}
+\caption{Effect of changes to SGM, averaged over the seven held-out
+MiddEval3 pairs. Errors are percentages of visible pixels. Times are per
+pair for one view on an Apple M3 CPU.}
 \label{tab:core}
 \end{table}
 
@@ -327,21 +381,26 @@ Time per pair for one view on an Apple M3 CPU.}
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{opencv.pdf}
-\caption{Our SGM vs.\ tuned OpenCV \texttt{StereoSGBM} on the 7 held-out pairs. Blue: all visible
-pixels, with missing estimates counted as errors. Orange: only the visible pixels where OpenCV
-returns a disparity (86\% of pixels).}
+\caption{Our SGM and tuned OpenCV \texttt{StereoSGBM} on the seven
+held-out pairs. Blue scores all visible pixels and counts missing
+estimates as errors. Orange scores the visible pixels where OpenCV
+returns a disparity (86\% of visible pixels).}
 \label{fig:opencv}
 \end{figure}
 
-On the held-out pairs (Table~\ref{tab:core}), window-only SAD scores 30.7\% and one-path SGM
-32.9\%: a single direction is \emph{worse} than the window baseline. Two paths drop the error to
-26.4\%, and four and eight paths give 23.9\% and 24.1\%. Fig.~\ref{fig:paths} shows the
-corresponding reduction of streaking. Four paths are as good as eight here, although the paper
-recommends at least eight. Sub-pixel refinement lowers bad-1 from 24.6\% to 24.1\% and bad-0.5
-from 38.0\% to 33.7\%. Without mean removal SAD's error doubles, mostly on pairs whose views
-differ in exposure or lighting (\eg PianoL 37\%$\to$85\%). On the tuning pairs, error rises with
-$P_2$ (Fig.~\ref{fig:tuning}); over-smoothing across depth edges is a likely cause, but we did
-not measure it.
+On the held-out pairs, window-only SAD has 30.7\% bad-1, while one-path SGM
+has 32.9\% (Table~\ref{tab:core}). Bad-1 drops to 26.4\% with two paths.
+Four and eight paths give similar results at 23.9\% and 24.1\%.
+Fig.~\ref{fig:paths} shows how adding paths reduces streaking on Teddy.
+The original paper recommends at least eight paths.
+
+Sub-pixel refinement lowers bad-1 from 24.6\% to 24.1\% and bad-0.5 from
+38.0\% to 33.7\%. Removing local mean subtraction nearly doubles the
+mean SAD error. The largest increases are mostly on pairs with different
+exposure or lighting between views. For example, on PianoL, bad-1 rises
+from 37\% to 85\%. Higher $P_2$ values also increase error on the tuning
+pairs (Fig.~\ref{fig:tuning}). One possible reason is that a larger penalty
+smooths across depth edges.
 
 \begin{table}[!t]
 \centering
@@ -366,9 +425,10 @@ best every-pixel judge$^\dagger$ & 17.4 & 87.1 & 24.6 & 21.7 & 16.4\\
 oracle (lower bound)   & 10.3 & 74.6 & 14.3 & 13.4 & 9.1\\
 \bottomrule
 \end{tabular}
-\caption{Matching costs and selection rules (\% bad-1). $^\dagger$Census judging at every pixel
-among LR-consistent estimates: the best of the 16 every-pixel variants on the tuning pairs.
-The oracle uses the ground truth.}
+\caption{Matching costs and selection rules (\% bad-1).
+$^\dagger$Of the 16 variants that rank estimates at every pixel, using
+census to rank LR-consistent estimates worked best on the tuning pairs.
+The oracle uses ground truth to select an estimate.}
 \label{tab:fusion}
 \end{table}
 
@@ -377,22 +437,27 @@ The oracle uses the ground truth.}
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{regions.pdf}
-\caption{Bad-1 by region on the 7 held-out pairs. Occluded pixels (84--89\% for every rule
-except the oracle, 74.6\%) are omitted for scale.}
+\caption{Bad-1 by region on the seven held-out pairs. For readability, the
+plot omits scores on occluded pixels, which range from 84\% to 89\% for
+the tested rules and reach 74.6\% for the oracle.}
 \label{fig:regions}
 \end{figure}
 
-Fig.~\ref{fig:opencv} compares complete configurations, not individual components. On the
-pixels OpenCV answers, our SGM with SAD scores 21.5\% against OpenCV's 19.0\%; with census it
-scores 15.0\%. Repair had lower bad-1 than OpenCV on those pixels in eight of nine
-evaluations, including the two legacy pairs; the exception is Recycle (9.4\% vs.\ 9.1\%). The largest gap is on PianoL (22.1\% vs.\ 36.7\%).
-OpenCV takes 0.09\,s per pair against 0.80\,s for our SAD SGM.
+Fig.~\ref{fig:opencv} compares the full matching pipelines. Among visible
+pixels where OpenCV returns a disparity, SGM with SAD has 21.5\% bad-1,
+OpenCV has 19.0\%, and SGM with census has 15.0\%. Repair has lower error
+than OpenCV on these pixels in eight of nine evaluations, including the
+two legacy pairs. Recycle is the exception (9.4\% for repair and 9.1\% for
+OpenCV). The largest gap is on PianoL (22.1\% and 36.7\%, respectively).
+OpenCV takes 0.09\,s per pair, and our SGM with SAD takes 0.80\,s.
 
-Table~\ref{tab:fusion} and Fig.~\ref{fig:regions} compare the four costs, each with its own
-tuned $P_1,P_2$. Among the four single-cost SGM configurations, census has the
-lowest error in every reported region, consistent
-with~\cite{hirschmuller2009evaluation}. MC-CNN is second overall but reaches 32.0\% at depth
-edges; one possible reason is that its $11\times11$ patches can span two surfaces.
+We tune $P_1$ and $P_2$ separately for each cost. Of the four single-cost
+SGM configurations, census has the lowest bad-1 in every reported region
+(Table~\ref{tab:fusion} and Fig.~\ref{fig:regions}), consistent with
+earlier results~\cite{hirschmuller2009evaluation}. MC-CNN is second on
+visible pixels overall but reaches 32.0\% at depth edges. Its
+$11\times11$ patches can span two surfaces, which may partly explain the
+higher edge error.
 
 \begin{table}[!t]
 \centering
@@ -409,72 +474,94 @@ Ours: repair & \textbf{7.5} & 4.3\\
 OpenCV SGBM (shared pixels only) & 8.8 & 4.8\\
 \bottomrule
 \end{tabular}
-\caption{Legacy Teddy and Cones, the pairs the paper reports. The comparison with the paper is
-descriptive: its output is post-processed and ours is not.}
+\caption{Results on legacy Teddy and Cones. The original paper's maps
+include post-processing, while ours are unfiltered.}
 \label{tab:paper}
 \end{table}
 
-\textbf{HMI on MiddEval3.} On legacy Teddy and Cones our HMI reaches 8.8\% and 4.3\%, close to
-census (Table~\ref{tab:paper}), and on the tuning pairs it scores 20.9\%. On the held-out pairs
-it has the highest mean error (30.0\%). PianoL contributes most: 70.4\% for HMI against 28.2\%
-for census; without PianoL the HMI mean is 23.3\%. PianoL's views are lit differently, and the
-paper itself reports that HMI degrades, though less than BT, when the light source
-moves~\cite{hirschmuller2008stereo}. Spatially varying illumination or a poor initial estimate
-in the pyramid could contribute; we did not isolate either effect.
+\textbf{HMI on MiddEval3.} HMI gives 8.8\% bad-1 on legacy Teddy and
+4.3\% on legacy Cones, close to census (Table~\ref{tab:paper}). It gives
+20.9\% on the tuning pairs and 30.0\% on the held-out pairs, the highest
+held-out mean of the four costs. PianoL accounts for much of this gap:
+HMI gives 70.4\% and census gives 28.2\%. Without PianoL, the HMI mean is
+23.3\%. The two PianoL views have different lighting. The original paper
+also found that changing the light source increased HMI's error, although
+it affected HMI less than the Birchfield--Tomasi
+cost~\cite{hirschmuller2008stereo}. Lighting that varies across the image
+or an inaccurate initial map could help explain the PianoL result. We did
+not test these explanations separately.
 
 \subsection{Extension: repair}
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{perpair.pdf}
-\caption{Change in bad-1 from census to census + repair on the 7 held-out MiddEval3 pairs (left)
-and the 2 legacy pairs (right).}
+\caption{Change in bad-1 from census to census with repair on the seven
+held-out MiddEval3 pairs (left) and the two legacy pairs (right).}
 \label{fig:perpair}
 \end{figure}
 
-Judging at every pixel does not help: the best variant on the tuning pairs scores 17.4\% on the
-held-out pairs, close to census alone (17.3\%). A raw patch cost ignores the neighbourhood
-support that makes SGM better than window matching.
+The best variant that ranks estimates at every pixel, chosen on the
+tuning pairs, gives 17.4\% bad-1 on the held-out pairs. Census alone
+gives 17.3\%. Ranking by raw patch cost uses local image evidence and
+leaves out the neighbouring pixels' support that SGM uses.
 
-Restricting the change to pixels where census fails its LR check works better. Repair changes
-7.5\% of visible pixels and lowers mean bad-1 from 17.3\% to 16.5\%, a 0.8-point improvement. It
-improves six of the seven held-out pairs and leaves Recycle unchanged (Fig.~\ref{fig:perpair});
-on the legacy pairs it improves Teddy by 0.46 points and worsens Cones by 0.09. The largest gains
-are on PianoL ($-1.8$) and Vintage ($-1.9$). On PianoL it corrects 7{,}887 pixels but introduces
-errors at 2{,}551 (Fig.~\ref{fig:repair}). Under the same rule, SAD, census and HMI as judges
-give 16.6--16.7\%, so the choice of judge has little effect here.
+Applying repair only where census fails the LR check works better. It
+changes 7.5\% of visible pixels and lowers mean bad-1 from 17.3\% to
+16.5\%, a gain of 0.8 percentage points. It improves six of the seven
+held-out pairs and leaves Recycle unchanged (Fig.~\ref{fig:perpair}).
+On the legacy pairs, it improves Teddy by 0.46 points and worsens Cones
+by 0.09 points. The largest reductions are on PianoL (1.8 points) and
+Vintage (1.9 points). On PianoL, repair corrects 7{,}887 pixels and
+introduces errors at 2{,}551 (Fig.~\ref{fig:repair}). Using SAD, census
+or HMI to rank the alternatives gives 16.6--16.7\% with the same rule,
+so the choice of judge has little effect in this experiment.
 
 %------------------------------------------------------------------------
 \section{Conclusion}
 
-\paragraph{Summary.} We re-implemented the core of SGM, verified the aggregation against a
-literal implementation, and evaluated it on held-out pairs. Aggregating several paths reduced
-streaking and improved on both one-path SGM and window-only matching, as the paper argues.
-Both the path configuration and the matching cost affected accuracy: census lowered the
-held-out error from 24.1\% (SAD) to 17.3\%, and on the pixels OpenCV answers our census
-configuration outperformed OpenCV's tuned SGBM configuration.
+\paragraph{Main findings.} Using several paths reduced streaking and
+improved on both one-path SGM and window-only SAD. With the rest of the
+pipeline held fixed, changing the matching cost also made a clear
+difference: census lowered mean bad-1 from 24.1\% to 17.3\%. On visible
+pixels where OpenCV returned a disparity, SGM with census also gave
+lower error than the tuned OpenCV configuration.
 
-\paragraph{Extension.} Repairing census disparities flagged by the LR check gave a further
-0.8-point improvement on the seven held-out pairs, and the choice of judge made little
-difference among the variants tested. The oracle (10.3\%) shows that the four outputs could be
-combined much better, but our experiment does not tell how much of that gap is due to the
-intervention mask, the consistency requirement or the ranking score.
+Ranking estimates at every pixel gave about the same error as census
+alone. Restricting replacements to pixels where census failed the
+left--right check lowered mean bad-1 by 0.8 percentage points.
+The tested judges gave similar results under that rule. An oracle
+that could choose freely among all four estimates reached 10.3\%
+bad-1, showing how much room there is to improve when combining
+these estimates.
 
-\paragraph{Limitations.}
-(1) Without the paper's post-processing we cannot say whether repair beats the paper's own
-handling of inconsistent pixels; that is the natural next comparison.
-(2) The explanation for HMI's failure on PianoL is a hypothesis.
-(3) The primary evaluation contains seven MiddEval3 pairs at quarter resolution, and the two
-supplemental legacy evaluations include another version of the Teddy scene, so changes of a few tenths of a point per pair should be read as
-indicative.
-(4) We used satellite-trained MC-CNN weights; evaluating domain-matched weights on scenes
-excluded from their training would show the effect of the checkpoint.
-(5) Repair needs four costs in both view directions, adding computation to a single census run.
+\paragraph{Limitations.} The main evaluation uses seven MiddEval3 pairs
+at quarter resolution, and one of the two supplemental legacy pairs
+reuses the Teddy scene. A broader evaluation would help show whether
+the small repair gains hold across more scenes. The cause of HMI's high
+error on PianoL remains unclear because we did not test the effects of
+lighting and the initial disparity map separately. The MC-CNN checkpoint
+was trained on satellite images, so the results may depend on how well
+those weights transfer to Middlebury. Repair also evaluates four costs
+in both view directions, which adds computation to a single census run.
 
-\paragraph{Future work.} Judges that use the aggregated cost curve~\cite{hu2012quantitative},
-agreement between estimates or neighbouring pixels may close more of the gap to the oracle.
-Comparing repair with the paper's hole interpolation, and with filling those pixels from a
-network such as RAFT-Stereo~\cite{lipson2021raft}, would place the result in context.
+\paragraph{Future work.} A useful next step is to test an oracle under
+the same restrictions as the repair rule. It would replace estimates
+only where census fails the check and choose only among alternatives
+that pass their own checks. Its score would show how much a better
+judge could gain from the candidates already available to it. If that
+gap is large, a judge could use agreement between estimates, nearby
+disparities or the shape of the aggregated cost
+curve~\cite{hu2012quantitative}. If the restricted oracle is already
+close to the current rule, improving the candidate set or deciding
+which pixels to repair would be more promising.
+
+A separate comparison could start from the same census map and fill
+the same flagged pixels using the original SGM hole interpolation,
+the proposed repair rule, or predictions from a network such as
+RAFT-Stereo~\cite{lipson2021raft}. Comparing accuracy and runtime on
+the same pixels would show whether generating multiple disparity maps
+is worth the extra computation.
 
 {\small
 \bibliographystyle{ieee}
