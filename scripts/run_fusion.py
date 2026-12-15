@@ -6,9 +6,13 @@
    {no LR filter, LR filter}, perfect pick).
 3. Choose the best checker rule on the TUNING pairs, then report it on the TEST pairs.
 
-Run: .venv/bin/python run_fusion.py            (recomputes missing caches only)
-     .venv/bin/python run_fusion.py --redo     (recompute everything)
+Run: .venv/bin/python scripts/run_fusion.py            (recomputes missing caches only)
+     .venv/bin/python scripts/run_fusion.py --redo     (recompute everything)
 """
+import sys  # noqa: E402
+from pathlib import Path as _P
+
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))  # repo root, for `import stereo`
 import argparse
 import csv
 import json
@@ -21,7 +25,7 @@ from stereo import datasets, fusion
 from stereo.metrics import evaluate, region_masks
 from tune_sgm import TEST, TUNE
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 CACHE = RESULTS / "fusion"
 REGIONS = ["nonocc", "occ", "boundary", "lowtexture"]

@@ -1,12 +1,16 @@
 """Run stereo methods on all ground-truth pairs, save disparity/error images and a CSV.
 
 Usage:
-    .venv/bin/python run_eval.py                       # all OpenCV baselines, all pairs
-    .venv/bin/python run_eval.py -m cv_sgbm_full -s Teddy teddy2003
+    .venv/bin/python scripts/run_eval.py                       # all OpenCV baselines, all pairs
+    .venv/bin/python scripts/run_eval.py -m cv_sgbm_full -s Teddy teddy2003
 
 To add your own method, register a function pair -> disparity (float32, NaN = invalid)
 in METHODS below (e.g. METHODS["sgm"] = my_sgm).
 """
+import sys  # noqa: E402
+from pathlib import Path as _P
+
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))  # repo root, for `import stereo`
 import argparse
 import csv
 import json
@@ -20,7 +24,7 @@ from stereo import datasets, sgm
 from stereo.baselines import METHODS as BASELINES
 from stereo.metrics import colorize, error_image, evaluate, region_masks
 
-RESULTS = Path(__file__).resolve().parent / "results"
+RESULTS = Path(__file__).resolve().parent.parent / "results"
 
 # tuned core-SGM parameters (from tune_sgm.py); fall back to defaults if not tuned yet
 _params_file = RESULTS / "sgm_params.json"

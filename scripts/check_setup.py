@@ -1,9 +1,13 @@
-"""Sanity checks for the data and metrics. Run: .venv/bin/python check_setup.py
+"""Sanity checks for the data and metrics. Run: .venv/bin/python scripts/check_setup.py
 
 1. Ground truth scored against itself must give 0% error and 100% density.
 2. Region masks are non-empty and print their sizes.
 3. Writes results/masks/<scene>_masks.png (left image | nonocc | boundary | lowtexture) to eyeball.
 """
+import sys  # noqa: E402
+from pathlib import Path as _P
+
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))  # repo root, for `import stereo`
 from pathlib import Path
 
 import cv2
@@ -12,7 +16,7 @@ import numpy as np
 from stereo import datasets
 from stereo.metrics import evaluate, region_masks
 
-out = Path(__file__).resolve().parent / "results" / "masks"
+out = Path(__file__).resolve().parent.parent / "results" / "masks"
 out.mkdir(parents=True, exist_ok=True)
 
 for pair in datasets.load_all():

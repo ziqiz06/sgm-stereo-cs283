@@ -1,58 +1,84 @@
-# CS283 final project: Semi-Global Matching
+# Semi-Global Matching Revisited
 
-Re-implementation of Hirschmüller, *Stereo Processing by Semiglobal Matching and Mutual Information* (PAMI 2008).
+CS283 final project (Harvard). This project re-implements Hirschmüller's *Stereo Processing by Semiglobal Matching and
+Mutual Information* (PAMI 2008), compares four matching costs inside the same SGM, and tests a
+**repair** step. Repair keeps census where it passes the left–right check. Elsewhere, a pretrained
+MC-CNN picks the best of the other costs' consistent estimates.
+
+📄 **Report:** [`report/final_report.pdf`](report/final_report.pdf)
+
+## Results
+
+Results are averaged over the 7 held-out MiddEval3 pairs at quarter resolution. Each number is
+bad-1: the % of visible pixels whose error is more than 1 px.
+
+| method | bad-1 |
+|---|---|
+| OpenCV `StereoSGBM`, tuned (missing pixels count as errors) | 29.8 |
+| SGM + SAD (block matching) | 24.1 |
+| SGM + mutual information (the paper's cost) | 30.0 |
+| SGM + MC-CNN | 19.9 |
+| SGM + census | 17.3 |
+| **census + repair (extension)** | **16.5** |
+| oracle: best of the 4 estimates per pixel, uses ground truth | 10.3 |
+
+## Repository layout
+
+```
+stereo/          the library
+  sgm.py           SAD cost, path aggregation (eq. 13–14, Numba), winner-takes-all, sub-pixel
+  costs.py         census, hierarchical mutual information, MC-CNN
+  fusion.py        left–right check, judges, repair rule, oracle
+  baselines.py     OpenCV StereoBM / StereoSGBM
+  datasets.py      Middlebury loaders
+  metrics.py       bad-X, error by region (visible, occluded, depth edges, low texture)
+scripts/         tuning, evaluation and figure scripts (run order below)
+tests/           unit tests (aggregation vs. a literal implementation, synthetic shifts, LR check, repair)
+results/         small result tables: *.csv, *.md, tuned parameters *.json
+report/          final_report.tex/.pdf, references.bib, ICCV 2017 template, figures/
+get_data.sh      downloads the Middlebury data (about 50 MB) into data/
+```
 
 ## Setup
 
 ```
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-```
-Data (about 50 MB, not in the repository):
-```
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ./get_data.sh
 ```
-- `data/MiddEval3/trainingQ/`: Middlebury MiddEval3 training pairs, quarter res, with GT (`disp0GT.pfm`, `mask0nocc.png`)
-- `data/middlebury2003/{teddy,cones}/`: the legacy 2003 pairs used in the paper (GT PNG = disparity × 4)
 
-MC-CNN uses the satellite-trained (`dfc`) weights shipped with the `MCCNN` package.
+The script downloads two datasets:
+- the MiddEval3 training pairs at quarter resolution, into `data/MiddEval3/trainingQ/`
+- the legacy Teddy and Cones pairs from 2003, into `data/middlebury2003/`
 
-## Code
+MC-CNN uses the satellite-trained (`dfc`) weights that ship with the `MCCNN` package, so it never
+saw a Middlebury image during training.
 
-| file | what |
-|---|---|
-| `stereo/datasets.py` | loaders → `{left, right, gt (NaN = unknown), nonocc, ndisp}`, PFM read/write |
-| `stereo/metrics.py` | bad-X / avg error / density per region (nonocc, occ, depth boundaries, low texture), error and colour images |
-| `stereo/baselines.py` | OpenCV StereoBM, StereoSGBM (8-path `MODE_HH`, raw and filtered) |
-| `stereo/sgm.py` | **our SGM**: SAD cost volume → path aggregation (eq. 13–14, numba) → WTA → sub-pixel parabola |
-| `tests/test_sgm.py` | aggregation vs. a literal eq. (13) implementation, synthetic shift, sub-pixel |
+## Reproducing the results
 
-## Scripts (run in this order)
+Run from the repository root. Every script writes into `results/` or `report/figures/`.
 
 ```
-.venv/bin/python check_setup.py     # sanity checks on data + metrics, writes results/masks/
-.venv/bin/python tests/test_sgm.py  # SGM correctness tests
-.venv/bin/python tune_sgm.py        # tune on 8 scenes -> results/sgm_params.json
-.venv/bin/python run_eval.py        # all methods x all pairs -> results/results.csv + images
-.venv/bin/python summarize.py       # tables -> results/summary.md
-.venv/bin/python phase1_figures.py  # figures -> results/figures/
-
-# extension: several matching costs + a checker that picks per pixel
+.venv/bin/python tests/test_sgm.py              # correctness tests
 .venv/bin/python tests/test_fusion.py
-.venv/bin/python tune_costs.py      # P1/P2 per cost (census, MI, MC-CNN) -> results/cost_params.json
-.venv/bin/python run_fusion.py      # all costs, LR check, checker rules -> results/fusion_summary.md
 
-# report
-.venv/bin/python make_report_figures.py   # every report figure -> report_figures/*.pdf
-latexmk -pdf final_report.tex             # ICCV 2017 template (iccv.sty, ieee.bst) + references.bib
+.venv/bin/python scripts/tune_sgm.py            # tune SAD + SGM on the 8 tuning pairs -> results/sgm_params.json
+.venv/bin/python scripts/tune_sgbm.py           # tune OpenCV SGBM                   -> results/sgbm_params.json
+.venv/bin/python scripts/run_eval.py            # core SGM, ablations, OpenCV        -> results/results.csv
+.venv/bin/python scripts/summarize.py           # Table 1                            -> results/summary.md
+
+.venv/bin/python scripts/tune_costs.py          # P1/P2 for census, MI, MC-CNN       -> results/cost_params.json
+.venv/bin/python scripts/run_fusion.py          # costs, judges, repair (Tables 2–3) -> results/fusion_summary.md
+
+.venv/bin/python scripts/make_report_figures.py # all report figures                 -> report/figures/
+cd report && latexmk -pdf final_report.tex      # build the PDF
 ```
-`report_overleaf.zip` holds everything needed to compile the report on Overleaf.
-Costs live in `stereo/costs.py` (census, hierarchical MI, MC-CNN with the satellite-trained
-`dfc` weights so no Middlebury scene was seen in training); selection rules in `stereo/fusion.py`.
-`run_eval.py -m sgm cv_sgbm_raw -s Teddy teddy2003` runs a subset. New methods go into `METHODS` in `run_eval.py`
-as a function `pair -> float32 disparity (NaN = invalid)`.
+
+The tuning scripts are optional, because the tuned parameters are already saved in `results/*.json`.
+`run_eval.py -m sgm -s Teddy` runs a single method on a single pair.
 
 ## Conventions
-- Left image is the base image; left pixel x at disparity d matches right pixel x − d.
-- Error metrics count invalid pixels as errors, so sparse methods are not rewarded for abstaining; density is reported separately.
-- MiddEval3 at quarter res: main threshold 0.5 px (= Middlebury's bad 2.0 at full res); 2003 images: 1 px, as in the paper's Table 1.
-- Tuning split (`tune_sgm.TUNE`) and held-out split (`tune_sgm.TEST`) are separated by scene; report held-out numbers.
+
+- The left image is the base image: left pixel *x* at disparity *d* matches right pixel *x − d*.
+- Pixels without an estimate count as errors. The OpenCV comparison is also reported on only the pixels OpenCV answers.
+- Parameters are chosen on the tuning pairs only (`TUNE` in `scripts/tune_sgm.py`). All reported numbers come from the held-out pairs (`TEST`).

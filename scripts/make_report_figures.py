@@ -1,8 +1,12 @@
-"""All figures used in final_report.tex -> report_figures/  (PDF, vector where possible)
+"""All figures used in final_report.tex -> report/figures/  (PDF, vector where possible)
 
 Needs the cached results from run_eval.py and run_fusion.py.
-Run: .venv/bin/python make_report_figures.py
+Run: .venv/bin/python scripts/make_report_figures.py
 """
+import sys  # noqa: E402
+from pathlib import Path as _P
+
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))  # repo root, for `import stereo`
 import csv
 from pathlib import Path
 
@@ -19,9 +23,9 @@ from stereo.datasets import read_pfm  # noqa: E402
 from stereo.metrics import evaluate  # noqa: E402
 from tune_sgm import TEST  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
-OUT = ROOT / "report_figures"
+OUT = ROOT / "report" / "figures"
 MID_TEST = [s for s in TEST if not s.endswith("2003")]
 
 # reference categorical palette (light mode), fixed order

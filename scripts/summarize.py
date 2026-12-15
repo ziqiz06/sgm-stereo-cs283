@@ -1,7 +1,11 @@
 """Turn results/results.csv into markdown tables: results/summary.md
 
-Run after run_eval.py: .venv/bin/python summarize.py
+Run after run_eval.py: .venv/bin/python scripts/summarize.py
 """
+import sys  # noqa: E402
+from pathlib import Path as _P
+
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))  # repo root, for `import stereo`
 import csv
 from collections import defaultdict
 from pathlib import Path
@@ -10,7 +14,7 @@ import numpy as np
 
 from tune_sgm import TEST, TUNE
 
-RESULTS = Path(__file__).resolve().parent / "results"
+RESULTS = Path(__file__).resolve().parent.parent / "results"
 REGIONS = ["nonocc", "all", "occ", "boundary", "lowtexture"]
 # Table 1(a) of the paper: bad-1.0 % in non-occluded areas (SGM = HMI cost + peak filter + interpolation)
 PAPER = {"teddy2003": {"SGM (paper)": 6.02, "C-SGM (paper)": 5.14},

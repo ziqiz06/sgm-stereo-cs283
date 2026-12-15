@@ -3,8 +3,12 @@
   paths_<scene>.png     1 / 2 / 4 / 8 path directions (shows scanline streaking going away)
   compare_<scene>.png   left image, GT, OpenCV BM / SGBM, our BM / SGM, with error maps
 
-Run: .venv/bin/python phase1_figures.py
+Run: .venv/bin/python scripts/phase1_figures.py
 """
+import sys  # noqa: E402
+from pathlib import Path as _P
+
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))  # repo root, for `import stereo`
 import json
 from pathlib import Path
 
@@ -18,7 +22,7 @@ import numpy as np  # noqa: E402
 from stereo import baselines, datasets, sgm  # noqa: E402
 from stereo.metrics import error_image, evaluate  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "figures"
 PARAMS = json.loads((ROOT / "results" / "sgm_params.json").read_text())
 

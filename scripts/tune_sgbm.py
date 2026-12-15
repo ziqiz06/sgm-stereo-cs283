@@ -1,6 +1,10 @@
 """Tune OpenCV StereoSGBM (raw, 8-path) on the same tuning split as our SGM, for a fair comparison.
-Writes results/sgbm_params.json. Run: .venv/bin/python tune_sgbm.py
+Writes results/sgbm_params.json. Run: .venv/bin/python scripts/tune_sgbm.py
 """
+import sys  # noqa: E402
+from pathlib import Path as _P
+
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))  # repo root, for `import stereo`
 import itertools
 import json
 from pathlib import Path
@@ -13,7 +17,7 @@ from stereo.baselines import _gray, _num_disp, _to_float
 from stereo.metrics import evaluate, region_masks
 from tune_sgm import TUNE
 
-RESULTS = Path(__file__).resolve().parent / "results"
+RESULTS = Path(__file__).resolve().parent.parent / "results"
 
 
 def sgbm(pair, block, p1m, p2m):

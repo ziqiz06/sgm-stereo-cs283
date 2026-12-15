@@ -8,7 +8,7 @@
 \usepackage{amssymb}
 \usepackage{booktabs}
 
-\graphicspath{{report_figures/}}
+\graphicspath{{figures/}{report_figures/}}
 
 \usepackage[pagebackref=true,breaklinks=true,letterpaper=true,colorlinks,bookmarks=false]{hyperref}
 
@@ -41,9 +41,10 @@ multiple paths reduces scanline streaking and lowers mean bad-1 from 32.9\% with
 MC-CNN (19.9\%), SAD (24.1\%) and our hierarchical mutual information (30.0\%); on the pixels
 that OpenCV's tuned \texttt{StereoSGBM} answers, SGM with census scores 15.0\% against
 OpenCV's 19.0\%. We then ask whether the costs' different error patterns can repair census
-disparities that fail the left--right consistency check. A training-free rule that lets a
+disparities that fail the left--right consistency check. A rule that lets a
 pretrained MC-CNN rank the other costs' consistent estimates at those pixels lowers bad-1 from
-17.3\% to 16.5\% and improves six of the seven pairs; other costs perform similarly as judges.
+17.3\% to 16.5\% and improves six of the seven pairs; it requires no additional training, and
+other costs perform similarly as judges.
 An oracle that freely chooses among the four estimates reaches 10.3\%.
 \end{abstract}
 
@@ -107,7 +108,7 @@ We re-implement the core of SGM, verify it with unit tests, tune it on eight Mid
 pairs~\cite{scharstein2014high} and evaluate it on seven others, against a tuned OpenCV SGBM.
 We then compare four matching costs inside the same SGM. Finally we ask a focused question:
 \emph{can the different error patterns of these costs repair census disparities that fail the
-left--right check, without any training?} We measure the gain on held-out pairs and compare it
+left--right check, without additional training?} We measure the gain on held-out pairs and compare it
 with a ground-truth oracle.
 
 %------------------------------------------------------------------------
@@ -209,8 +210,8 @@ judge's own estimate and with and without discarding LR-inconsistent estimates (
 \textbf{Repair.} We keep the census estimate wherever it passes the LR check. Where it fails,
 we consider the other estimates that pass their own checks (MC-CNN's own included) and select
 the one with the lowest raw MC-CNN cost; if none passes, we keep census. The base cost, judge
-and rule were selected among 32 judge and repair variants on the tuning pairs only, and nothing
-is trained.
+and rule were selected among 32 judge and repair variants on the tuning pairs only; the repair rule
+requires no additional training.
 
 \begin{figure*}[t]
 \centering
@@ -225,7 +226,7 @@ image.}
 \subsection{Data, metrics and reproduction}
 \label{sec:eval}
 We use the 15 pairs of the public MiddEval3 training set~\cite{scharstein2014high} at quarter
-resolution (about $720\times480$, up to 160 disparities). We tune on eight (Adirondack,
+resolution (from $347\times277$ to $741\times497$ pixels, up to 190 disparities). We tune on eight (Adirondack,
 Jadeplant, Motorcycle, MotorcycleE, Pipes, Playtable, PlaytableP, Shelves) and report the other
 seven (ArtL~\cite{scharstein2007learning}, Piano, PianoL, Playroom, Recycle, Teddy, Vintage). As
 supplemental results we also report the legacy Teddy and Cones pairs ($450\times375$) that the
@@ -268,10 +269,10 @@ pass.
 \begin{verbatim}
 pip install -r requirements.txt
 ./get_data.sh
-python run_eval.py
-python summarize.py
-python run_fusion.py
-python make_report_figures.py
+python scripts/run_eval.py
+python scripts/summarize.py
+python scripts/run_fusion.py
+python scripts/make_report_figures.py
 \end{verbatim}
 }
 \noindent The evaluation and summary scripts reproduce Table~\ref{tab:core}, the fusion script
@@ -381,7 +382,8 @@ evaluations, including the two legacy pairs; the exception is Recycle (9.4\% vs.
 OpenCV takes 0.09\,s per pair against 0.80\,s for our SAD SGM.
 
 Table~\ref{tab:fusion} and Fig.~\ref{fig:regions} compare the four costs, each with its own
-tuned $P_1,P_2$. Census has the lowest error in every region, consistent
+tuned $P_1,P_2$. Among the four single-cost SGM configurations, census has the
+lowest error in every reported region, consistent
 with~\cite{hirschmuller2009evaluation}. MC-CNN is second overall but reaches 32.0\% at depth
 edges; one possible reason is that its $11\times11$ patches can span two surfaces.
 

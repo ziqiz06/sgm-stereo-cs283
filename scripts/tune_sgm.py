@@ -6,8 +6,12 @@ Search is coarse-to-fine so it finishes in a few minutes:
   stage 3  re-check window with the best P1/P2
 Objective: mean bad-1.0 (non-occluded) over the tuning scenes.
 
-Run: .venv/bin/python tune_sgm.py
+Run: .venv/bin/python scripts/tune_sgm.py
 """
+import sys  # noqa: E402
+from pathlib import Path as _P
+
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))  # repo root, for `import stereo`
 import csv
 import itertools
 import json
@@ -23,7 +27,7 @@ TUNE = ["Adirondack", "Jadeplant", "Motorcycle", "MotorcycleE", "Pipes", "Playta
 TEST = ["ArtL", "Piano", "PianoL", "Playroom", "Recycle", "Teddy", "Vintage", "teddy2003", "cones2003"]
 METRIC = "bad1"
 
-RESULTS = Path(__file__).resolve().parent / "results"
+RESULTS = Path(__file__).resolve().parent.parent / "results"
 
 
 def main():

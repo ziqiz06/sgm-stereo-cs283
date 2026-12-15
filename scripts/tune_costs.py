@@ -2,8 +2,12 @@
 Costs live on different scales, so the grid is expressed in multiples of each cost's typical
 contrast s = median over pixels of (median_d C - min_d C), measured on the tuning images.
 
-Writes results/cost_params.json. Run: .venv/bin/python tune_costs.py
+Writes results/cost_params.json. Run: .venv/bin/python scripts/tune_costs.py
 """
+import sys  # noqa: E402
+from pathlib import Path as _P
+
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))  # repo root, for `import stereo`
 import itertools
 import json
 from pathlib import Path
@@ -14,7 +18,7 @@ from stereo import costs, datasets, sgm
 from stereo.metrics import evaluate, region_masks
 from tune_sgm import TUNE
 
-RESULTS = Path(__file__).resolve().parent / "results"
+RESULTS = Path(__file__).resolve().parent.parent / "results"
 A1 = [1 / 4, 1 / 2, 1, 2]
 A2 = [1, 2, 4, 8, 16]
 
