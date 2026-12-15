@@ -232,8 +232,9 @@ supplemental results we also report the legacy Teddy and Cones pairs ($450\times
 paper evaluated~\cite{scharstein2003high}; MiddEval3 also contains a version of the same Teddy
 scene.
 
-\textbf{Metric.} bad-1 is the percentage of visible pixels whose absolute disparity error
-exceeds one pixel, scored at the input resolution against the quarter-resolution ground truth
+\textbf{Metric.} bad-1 is the percentage of pixels in an evaluation mask whose absolute
+disparity error exceeds one input-resolution pixel; our primary mask is the visible pixels with
+ground truth. We score against the quarter-resolution ground truth
 (the official MiddEval3 evaluation scores at full resolution). Missing estimates count as
 errors. We average per pair, giving each pair equal weight. We also report bad-0.5 and bad-1
 on occluded pixels and on two subsets of visible pixels: \emph{depth edges} (within 4\,px of a
@@ -262,11 +263,20 @@ stays within 0.25\,px of 5; (c) the parabola places a known minimum between the 
 disagreement; (e) the judge and repair rules pick the expected estimate on hand-made cases. All
 pass.
 
-\textbf{Reproduction.} After \texttt{pip install -r requirements.txt} and
-\texttt{./get\_data.sh}, \texttt{python run\_eval.py} and \texttt{python summarize.py} produce
-Table~\ref{tab:core}; \texttt{python run\_fusion.py} produces Tables~\ref{tab:fusion}
-and~\ref{tab:paper}; and \texttt{python make\_report\_figures.py} draws every figure. The README
-lists the full order, including the tuning scripts.
+\noindent\textbf{Reproduction.} Run from the repository root:
+{\small
+\begin{verbatim}
+pip install -r requirements.txt
+./get_data.sh
+python run_eval.py
+python summarize.py
+python run_fusion.py
+python make_report_figures.py
+\end{verbatim}
+}
+\noindent The evaluation and summary scripts reproduce Table~\ref{tab:core}, the fusion script
+Tables~\ref{tab:fusion} and~\ref{tab:paper}, and the last script every figure. The README gives
+the full workflow, including the tuning commands.
 
 %------------------------------------------------------------------------
 \begin{figure*}[t]
@@ -366,8 +376,8 @@ except the oracle, 74.6\%) are omitted for scale.}
 
 Fig.~\ref{fig:opencv} compares complete configurations, not individual components. On the
 pixels OpenCV answers, our SGM with SAD scores 21.5\% against OpenCV's 19.0\%; with census it
-scores 15.0\%. With repair it beats OpenCV on those pixels on 8 of the 9 evaluated pairs; the
-exception is Recycle (9.4\% vs.\ 9.1\%). The largest gap is on PianoL (22.1\% vs.\ 36.7\%).
+scores 15.0\%. Repair had lower bad-1 than OpenCV on those pixels in eight of nine
+evaluations, including the two legacy pairs; the exception is Recycle (9.4\% vs.\ 9.1\%). The largest gap is on PianoL (22.1\% vs.\ 36.7\%).
 OpenCV takes 0.09\,s per pair against 0.80\,s for our SAD SGM.
 
 Table~\ref{tab:fusion} and Fig.~\ref{fig:regions} compare the four costs, each with its own
@@ -445,8 +455,8 @@ intervention mask, the consistency requirement or the ranking score.
 (1) Without the paper's post-processing we cannot say whether repair beats the paper's own
 handling of inconsistent pixels; that is the natural next comparison.
 (2) The explanation for HMI's failure on PianoL is a hypothesis.
-(3) The test set is small (7 pairs plus 2 legacy pairs, quarter resolution, one of them the
-same Teddy scene twice), so changes of a few tenths of a point per pair should be read as
+(3) The primary evaluation contains seven MiddEval3 pairs at quarter resolution, and the two
+supplemental legacy evaluations include another version of the Teddy scene, so changes of a few tenths of a point per pair should be read as
 indicative.
 (4) We used satellite-trained MC-CNN weights; evaluating domain-matched weights on scenes
 excluded from their training would show the effect of the checkpoint.

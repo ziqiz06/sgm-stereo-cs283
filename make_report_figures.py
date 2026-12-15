@@ -159,7 +159,7 @@ def fig_regions(means):
              ("mutual info.", "single mutual information"), ("MC-CNN", "single MC-CNN"),
              ("median vote + LR", "vote (median) + LR filter"),
              ("census + repair (ours)", "repair census via checker MC-CNN"),
-             ("perfect pick (bound)", "perfect pick (upper bound)")]
+             ("oracle (lower bound)", "perfect pick (upper bound)")]
     regions = [("visible", "nonocc_bad1", BLUE), ("depth edges", "boundary_bad1", ORANGE),
                ("low texture", "lowtexture_bad1", AQUA)]
     fig, ax = plt.subplots(figsize=(COL, 2.8))
@@ -219,8 +219,8 @@ def fig_perpair(rows):
                 va="top" if d < 0 else "bottom", fontsize=6)
     ax.axhline(0, color=INK2, lw=0.6)
     ax.axvline(len(MID_TEST) - 0.5, color=INK2, lw=0.6, ls="--")
-    ax.text(len(MID_TEST) - 0.6, 0.35, "MiddEval3 test pairs", ha="right", fontsize=6, color=INK2)
-    ax.text(len(MID_TEST) - 0.4, 0.35, "legacy", ha="left", fontsize=6, color=INK2)
+    ax.text(len(MID_TEST) - 0.6, 0.35, "Held-out MiddEval3", ha="right", fontsize=6, color=INK2)
+    ax.text(len(MID_TEST) - 0.4, 0.35, "Legacy", ha="left", fontsize=6, color=INK2)
     ax.set_xticks(x)
     ax.set_xticklabels([s.replace("teddy2003", "Teddy (2003)").replace("cones2003", "Cones (2003)") for s in scenes], rotation=35, ha="right", fontsize=6)
     ax.set_ylabel("change in bad-1\n(points; < 0 is better)")
